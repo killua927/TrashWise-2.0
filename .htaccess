@@ -1,0 +1,31 @@
+# TrashWise Apache Configuration
+Options -Indexes
+DirectoryIndex index.php
+
+# Prevent access to sensitive files
+<FilesMatch "\.(sql|log|md|json)$">
+    Require all denied
+</FilesMatch>
+
+# Protect config and includes
+RedirectMatch 403 ^/config/.*$
+RedirectMatch 403 ^/includes/.*$
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# PHP settings (if allowed)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 5M
+    php_value post_max_size 8M
+    php_value max_execution_time 60
+</IfModule>
+
+# Custom error pages
+ErrorDocument 403 /TrashWise/index.php?error=forbidden
+ErrorDocument 404 /TrashWise/index.php?error=notfound

@@ -1,0 +1,17 @@
+# TrashWise Git Ignore
+/vendor/
+/node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Uploads (keep directory but ignore files)
+assets/images/reports/*
+assets/images/profile/*
+assets/images/announcements/*
+!assets/images/reports/.gitkeep
+!assets/images/profile/.gitkeep
+!assets/images/announcements/.gitkeep
+
+# Local config overrides
+config/local.php

@@ -1,0 +1,43 @@
+.tw-profile { position: relative; }
+.tw-profile-trigger {
+    display: flex; align-items: center; gap: .5rem;
+    background: none; border: none; cursor: pointer; padding: .25rem;
+    font-family: inherit; color: var(--gray-700); font-size: .9rem;
+}
+.tw-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--green-600); color: #fff;
+    display: grid; place-items: center;
+    font-weight: 600; font-size: .85rem;
+}
+.tw-caret { font-size: .7rem; color: var(--gray-500); }
+.tw-profile-menu {
+    position: absolute; top: 110%; right: 0;
+    background: var(--white); border: 1px solid var(--gray-300);
+    border-radius: var(--radius); box-shadow: var(--shadow-md);
+    min-width: 200px; padding: .5rem 0;
+}
+.tw-profile-menu a {
+    display: block; padding: .6rem 1rem;
+    text-decoration: none; color: var(--gray-700); font-size: .9rem;
+}
+.tw-profile-menu a:hover { background: var(--green-50); color: var(--green-700); }
+.tw-profile-info {
+    padding: .75rem 1rem; border-bottom: 1px solid var(--gray-300);
+    display: flex; flex-direction: column;
+}
+.tw-profile-info small { color: var(--gray-500); font-size: .75rem; margin-top: .2rem; }
+
+.tw-notif-wrap { position: relative; }
+.tw-notif-bell {
+    display: grid; place-items: center;
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--green-50); color: var(--green-700);
+    text-decoration: none; font-size: 1.15rem; position: relative;
+}
+.tw-notif-badge {
+    position: absolute; top: -2px; right: -2px;
+    background: var(--red-500); color: #fff;
+    border-radius: 10px; font-size: .65rem;
+    padding: 1px 5px; font-weight: 600;
+}

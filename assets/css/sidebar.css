@@ -1,0 +1,32 @@
+/* Shared Sidebar */
+.tw-layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: calc(100vh - 65px);
+}
+.tw-sidebar {
+    background: var(--white);
+    border-right: 1px solid var(--gray-300);
+    padding: 1rem 0;
+}
+.tw-nav { display: flex; flex-direction: column; }
+.tw-nav-item {
+    display: flex; align-items: center; gap: .75rem;
+    padding: .75rem 1.25rem; text-decoration: none;
+    color: var(--gray-700); font-size: .95rem;
+    border-left: 3px solid transparent;
+    transition: all .15s;
+}
+.tw-nav-item:hover { background: var(--green-50); color: var(--green-700); }
+.tw-nav-item.active {
+    background: var(--green-100); color: var(--green-700);
+    font-weight: 600; border-left-color: var(--green-600);
+}
+.tw-nav-icon { font-size: 1.1rem; width: 22px; text-align: center; }
+.tw-main { padding: 2rem; max-width: 100%; overflow-x: auto; }
+
+@media (max-width: 768px) {
+    .tw-layout { grid-template-columns: 1fr; }
+    .tw-sidebar { display: none; position: fixed; top: 65px; left: 0; bottom: 0; width: 240px; z-index: 200; box-shadow: var(--shadow-md); }
+    .tw-sidebar.open { display: block; }
+}

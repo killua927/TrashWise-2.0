@@ -1,0 +1,75 @@
+/* Shared Header */
+:root {
+    --green-900: #0f3d17;
+    --green-700: #1b5e20;
+    --green-600: #2e7d32;
+    --green-500: #43a047;
+    --green-100: #e8f5e9;
+    --green-50:  #f3f9f4;
+    --gray-900:  #1f2933;
+    --gray-700:  #52606d;
+    --gray-500:  #7b8794;
+    --gray-300:  #d9e2ec;
+    --gray-100:  #f5f7fa;
+    --white:     #ffffff;
+    --red-500:   #dc2626;
+    --yellow-500:#f59e0b;
+    --blue-500:  #2563eb;
+    --radius:    10px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,.08);
+    --font:      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--green-50);
+    color: var(--gray-900);
+    line-height: 1.5;
+}
+
+.tw-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-300);
+    padding: .75rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+}
+.tw-header-left { display: flex; align-items: center; gap: 1rem; }
+.tw-brand { display: flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--green-700); font-weight: 700; font-size: 1.15rem; }
+.tw-logo { height: 36px; width: auto; }
+.tw-burger {
+    background: none; border: none; font-size: 1.4rem;
+    cursor: pointer; color: var(--green-700); display: none;
+}
+.tw-header-right { display: flex; align-items: center; gap: 1rem; }
+
+.tw-public-nav { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.tw-public-nav a {
+    text-decoration: none; color: var(--gray-700);
+    font-weight: 500; padding: .5rem 0; transition: color .15s;
+}
+.tw-public-nav a:hover { color: var(--green-600); }
+
+.btn-primary, .btn-outline {
+    display: inline-block; padding: .55rem 1.15rem; border-radius: var(--radius);
+    text-decoration: none; font-weight: 600; font-size: .9rem;
+    cursor: pointer; border: 1px solid transparent; transition: all .15s;
+}
+.btn-primary { background: var(--green-600); color: #fff; }
+.btn-primary:hover { background: var(--green-700); }
+.btn-outline { background: transparent; color: var(--green-700); border-color: var(--green-600); }
+.btn-outline:hover { background: var(--green-100); }
+
+@media (max-width: 768px) {
+    .tw-burger { display: block; }
+    .tw-public-nav { display: none; }
+    .tw-profile-name { display: none; }
+}

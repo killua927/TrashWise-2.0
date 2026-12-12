@@ -1,0 +1,41 @@
+.hero {
+    background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+    color: #fff; padding: 5rem 2rem; text-align: center;
+    border-radius: 16px; margin: 2rem 0;
+}
+.hero h1 { font-size: 2.5rem; margin: 0 0 1rem; }
+.hero p { max-width: 640px; margin: 0 auto 2rem; opacity: .95; font-size: 1.1rem; }
+.hero-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.btn-lg { padding: .85rem 1.75rem; font-size: 1rem; }
+.hero .btn-outline { border-color: #fff; color: #fff; }
+.hero .btn-outline:hover { background: rgba(255,255,255,.15); }
+
+.tw-public-main { max-width: 1200px; margin: 0 auto; padding: 1rem 2rem 3rem; }
+
+.features { padding: 3rem 0; }
+.features h2 { text-align: center; font-size: 1.75rem; margin-bottom: 2rem; }
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.5rem; }
+.feature-card {
+    background: #fff; padding: 2rem; border-radius: 12px;
+    text-align: center; box-shadow: var(--shadow-sm);
+}
+.feature-icon { font-size: 2.5rem; margin-bottom: .75rem; }
+.feature-card h3 { margin: 0 0 .5rem; color: var(--green-700); }
+.feature-card p { margin: 0; color: var(--gray-700); }
+
+.announcements-preview { padding: 3rem 0; }
+.announcements-preview h2 { text-align: center; font-size: 1.75rem; margin-bottom: 2rem; }
+.announcement-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.5rem; }
+.announcement-card {
+    background: #fff; padding: 1.5rem; border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+}
+.announcement-card h3 { margin: 0 0 .5rem; color: var(--green-700); }
+.announcement-card p { margin: 0 0 1rem; color: var(--gray-700); font-size: .95rem; }
+.announcement-card small { color: var(--gray-500); display: block; font-size: .8rem; margin-bottom: .75rem; }
+.announcement-card a { color: var(--green-600); font-weight: 600; text-decoration: none; }
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 1.75rem; }
+    .hero { padding: 3rem 1rem; }
+}
