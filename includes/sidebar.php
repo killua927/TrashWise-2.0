@@ -10,7 +10,6 @@ $menus = [
         ['collection-schedule', 'collection-schedule.php', '📅', 'Collection Schedule'],
         ['announcements', 'announcements.php', '📢', 'Announcements'],
         ['my-requests', 'my-requests.php', '📦', 'My Requests'],
-        ['notifications', 'notifications.php', '🔔', 'Notifications'],
         ['profile', 'profile.php', '👤', 'Profile'],
     ],
     ROLE_PUROK_OFFICER => [
@@ -19,15 +18,12 @@ $menus = [
         ['verify-reports', 'verify-reports.php', '✅', 'Verify Reports'],
         ['collection-schedule', 'collection-schedule.php', '📅', 'Collection Schedule'],
         ['announcements', 'announcements.php', '📢', 'Announcements'],
-        ['notifications', 'notifications.php', '🔔', 'Notifications'],
         ['profile', 'profile.php', '👤', 'Profile'],
     ],
     ROLE_BARANGAY_SECRETARY => [
         ['dashboard', 'dashboard.php', '🏠', 'Dashboard'],
         ['announcements', 'announcements.php', '📢', 'Announcements'],
-        ['create-announcement', 'create-announcement.php', '➕', 'New Announcement'],
-        ['resident-complaints', 'resident-complaints.php', '📋', 'Resident Complaints'],
-        ['notifications', 'notifications.php', '🔔', 'Notifications'],
+        ['manage-users', 'manage-users.php', '👥', 'Manage Users'],
         ['profile', 'profile.php', '👤', 'Profile'],
     ],
     ROLE_STAFF => [
@@ -37,7 +33,6 @@ $menus = [
         ['collection-monitor', 'collection-monitor.php', '🚛', 'Collection Monitor'],
         ['schedules', 'schedules.php', '📅', 'Schedules'],
         ['analytics', 'analytics.php', '📊', 'Analytics'],
-        ['notifications', 'notifications.php', '🔔', 'Notifications'],
         ['profile', 'profile.php', '👤', 'Profile'],
     ],
     ROLE_ADMIN => [
@@ -50,7 +45,6 @@ $menus = [
         ['disposal-locations', 'disposal-locations.php', '📍', 'Disposal Locations'],
         ['audit-logs', 'audit-logs.php', '📜', 'Audit Logs'],
         ['system-settings', 'system-settings.php', '⚙️', 'System Settings'],
-        ['notifications', 'notifications.php', '🔔', 'Notifications'],
         ['profile', 'profile.php', '👤', 'Profile'],
     ],
 ];
