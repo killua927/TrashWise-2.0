@@ -66,6 +66,9 @@ function getCategories(string $for = 'report'): array
     return $stmt->fetchAll();
 }
 
+/**
+ * Get full user details including their role and purok.
+ */
 function getUserById(int $id): ?array
 {
     $stmt = db()->prepare('

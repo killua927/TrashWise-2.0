@@ -1,6 +1,6 @@
 <?php
 /**
- * Role-aware sidebar. Includes only links relevant to the current role.
+ * Role-aware sidebar with modern design and Home link.
  */
 $role = currentRole();
 $current = basename($_SERVER['PHP_SELF']);
@@ -58,18 +58,30 @@ $menus = [
 $items = $menus[$role] ?? [];
 ?>
 <aside class="tw-sidebar" id="twSidebar">
-    <nav class="tw-nav">
-        <?php foreach ($items as [$key, $file, $icon, $label]):
-            $isActive = $current === $file; ?>
-            <a class="tw-nav-item <?= $isActive ? 'active' : '' ?>"
-               href="<?= url("pages/$role/$file") ?>">
-                <span class="tw-nav-icon"><?= $icon ?></span>
-                <span class="tw-nav-label"><?= e($label) ?></span>
+    <div class="tw-sidebar-inner">
+        <nav class="tw-nav">
+            <!-- Home Button Added at Top -->
+            <a class="tw-nav-item tw-nav-home" href="<?= url('pages/public/home.php') ?>">
+                <span class="tw-nav-icon">🏡</span>
+                <span class="tw-nav-label">Home Page</span>
             </a>
-        <?php endforeach; ?>
-        <a class="tw-nav-item" href="<?= url('pages/logout.php') ?>">
-            <span class="tw-nav-icon">↩︎</span>
-            <span class="tw-nav-label">Logout</span>
-        </a>
-    </nav>
+
+            <div class="tw-nav-divider"></div>
+
+            <?php foreach ($items as [$key, $file, $icon, $label]):
+                $isActive = $current === $file; ?>
+                <a class="tw-nav-item <?= $isActive ? 'active' : '' ?>" href="<?= url("pages/$role/$file") ?>">
+                    <span class="tw-nav-icon"><?= $icon ?></span>
+                    <span class="tw-nav-label"><?= e($label) ?></span>
+                </a>
+            <?php endforeach; ?>
+
+            <div class="tw-nav-divider"></div>
+
+            <a class="tw-nav-item tw-nav-logout" href="<?= url('pages/logout.php') ?>">
+                <span class="tw-nav-icon">🚪</span>
+                <span class="tw-nav-label">Logout</span>
+            </a>
+        </nav>
+    </div>
 </aside>

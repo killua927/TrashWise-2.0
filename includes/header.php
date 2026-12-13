@@ -3,7 +3,8 @@
  * Shared page header. Expects $pageTitle and optional $role.
  */
 require_once __DIR__ . '/auth.php';
-require_once __DIR__ . '/functions.php'; 
+require_once __DIR__ . '/functions.php'; // Ensure functions are loaded for notifications
+$user = currentUser();
 $role = $user['role'] ?? '';
 ?>
 <!DOCTYPE html>
@@ -43,4 +44,4 @@ $role = $user['role'] ?? '';
 <?php if (!empty($user)): ?>
     <?php include __DIR__ . '/sidebar.php'; ?>
 <?php endif; ?>
-<main class="tw-main"></main>
+<main class="tw-main">

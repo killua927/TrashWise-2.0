@@ -49,9 +49,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $roleId = (int) $roleStmt->fetchColumn();
 
             $insert = db()->prepare('
-                INSERT INTO users (role_id, purok_id, first_name, last_name, username, email, phone, address, password_hash, is_active, email_verified)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 0)
-            ');
+    INSERT INTO users (role_id, purok_id, first_name, last_name, username, email, phone, address, password_hash, is_active, email_verified, is_self_registered)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 0, 1)
+');
             $insert->execute([
                 $roleId,
                 $purokId,

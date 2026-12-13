@@ -26,27 +26,65 @@ $extraCss = [asset('css/admin/dashboard.css')];
 $extraJs  = [asset('js/admin/dashboard.js')];
 include __DIR__ . '/../../includes/header.php';
 ?>
-<div class="page-head"><h1>Administrator Dashboard</h1></div>
+
+<div class="page-head">
+    <h1>Administrator Dashboard</h1>
+    <p>Welcome back! Here is what is happening in TrashWise today.</p>
+</div>
+
+<!-- Quick Actions -->
+<section class="action-grid">
+    <a href="<?= url('pages/admin/manage-users.php') ?>" class="action-card">
+        <span class="action-icon">👥</span>
+        <span>Manage Users</span>
+    </a>
+    <a href="<?= url('pages/admin/system-settings.php') ?>" class="action-card">
+        <span class="action-icon">⚙️</span>
+        <span>System Settings</span>
+    </a>
+    <a href="<?= url('pages/admin/audit-logs.php') ?>" class="action-card">
+        <span class="action-icon">📜</span>
+        <span>View Logs</span>
+    </a>
+</section>
+
 <section class="stats-grid">
-    <div class="stat-card"><span class="stat-label">Users</span><span class="stat-value"><?= $stats['users'] ?></span></div>
-    <div class="stat-card"><span class="stat-label">Reports</span><span class="stat-value"><?= $stats['reports'] ?></span></div>
-    <div class="stat-card"><span class="stat-label">Requests</span><span class="stat-value"><?= $stats['requests'] ?></span></div>
-    <div class="stat-card"><span class="stat-label">Audit Logs</span><span class="stat-value"><?= $stats['logs'] ?></span></div>
+    <div class="stat-card">
+        <span class="stat-label">Total Users</span>
+        <span class="stat-value"><?= $stats['users'] ?></span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Waste Reports</span>
+        <span class="stat-value"><?= $stats['reports'] ?></span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Collection Requests</span>
+        <span class="stat-value"><?= $stats['requests'] ?></span>
+    </div>
+    <div class="stat-card">
+        <span class="stat-label">Audit Entries</span>
+        <span class="stat-value"><?= $stats['logs'] ?></span>
+    </div>
 </section>
-<section>
-    <h2>Recent Activity</h2>
-    <table class="table">
-    <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Description</th></tr></thead>
-    <tbody>
-    <?php foreach ($recentLogs as $l): ?>
-        <tr>
-            <td><?= e(timeAgo($l['created_at'])) ?></td>
-            <td><?= e($l['actor_name'] ?? 'System') ?></td>
-            <td><code><?= e($l['action']) ?></code></td>
-            <td><?= e($l['description']) ?></td>
-        </tr>
-    <?php endforeach; ?>
-    </tbody>
-    </table>
+
+<!-- Recent Activity Table -->
+<section class="table-card">
+    <h2>Recent System Activity</h2>
+    <div class="table-responsive">
+        <table class="table">
+            <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Description</th></tr></thead>
+            <tbody>
+            <?php foreach ($recentLogs as $l): ?>
+                <tr>
+                    <td><?= e(timeAgo($l['created_at'])) ?></td>
+                    <td><?= e($l['actor_name'] ?? 'System') ?></td>
+                    <td><span class="badge badge-info"><?= e($l['action']) ?></span></td>
+                    <td><?= e($l['description']) ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
 </section>
+
 <?php include __DIR__ . '/../../includes/footer.php'; ?>

@@ -1,0 +1,115 @@
+/* =========================================
+   Waste Guides Management Styles
+   ========================================= */
+
+.guide-layout { 
+    display: grid; 
+    grid-template-columns: 350px 1fr; 
+    gap: 2rem; 
+    align-items: start; 
+}
+
+.guide-sidebar .form-card {
+    position: sticky;
+    top: 90px;
+    background: #fff;
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    border-top: 5px solid var(--green-600);
+}
+.guide-sidebar .form-card h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: var(--green-900);
+    font-size: 1.25rem;
+}
+
+/* Form Inputs */
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { 
+    display: block; 
+    font-weight: 600; 
+    font-size: 0.85rem; 
+    color: var(--gray-700); 
+    margin-bottom: 0.4rem; 
+}
+.form-group input, .form-group textarea, .form-group select {
+    width: 100%; 
+    padding: 0.75rem 1rem; 
+    border: 1px solid var(--gray-300); 
+    border-radius: 8px;
+    font-size: 0.95rem; 
+    font-family: inherit; 
+    background: var(--gray-50); 
+    transition: all 0.2s ease;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    outline: none; 
+    background: #fff;
+    border-color: var(--green-500); 
+    box-shadow: 0 0 0 3px rgba(46,125,50,0.1);
+}
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+/* Main Content Area */
+.guide-main .table-card { 
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+    overflow: hidden;
+}
+
+.table { width: 100%; border-collapse: collapse; }
+.table th { 
+    background: var(--gray-50); 
+    padding: 1.25rem 1.5rem; 
+    text-align: left; 
+    font-size: 0.85rem; 
+    text-transform: uppercase; 
+    color: var(--gray-500);
+    letter-spacing: 0.05em;
+}
+.table td { 
+    padding: 1.25rem 1.5rem; 
+    border-bottom: 1px solid var(--gray-100); 
+    vertical-align: middle;
+}
+
+/* Inline Edit Form */
+.edit-row { background: var(--gray-50); }
+.inline-edit-form { 
+    background: #fff; 
+    padding: 1.5rem; 
+    border-radius: 8px; 
+    border: 1px solid var(--green-200); 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.inline-edit-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.inline-edit-form .form-group { margin-bottom: 1rem; }
+
+/* Utilities */
+.text-muted { color: var(--gray-500); font-size: 0.85rem; }
+.text-danger { color: var(--red-500) !important; }
+.action-buttons { display: flex; gap: 0.5rem; }
+.btn-icon { 
+    background: #fff; 
+    border: 1px solid var(--gray-300); 
+    border-radius: 6px; 
+    width: 36px; 
+    height: 36px; 
+    display: grid; 
+    place-items: center; 
+    cursor: pointer; 
+    transition: all 0.15s; 
+}
+.btn-icon:hover { background: var(--gray-100); transform: translateY(-1px); }
+.btn-icon.text-danger:hover { background: #fee2e2; border-color: var(--red-500); }
+
+/* Responsive */
+@media (max-width: 900px) {
+    .guide-layout { grid-template-columns: 1fr; }
+    .guide-sidebar .form-card { position: static; }
+    .inline-edit-form .form-row { grid-template-columns: 1fr; }
+}

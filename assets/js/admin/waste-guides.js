@@ -1,12 +1,12 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const form = document.querySelector('form');
-    if (form) {
-        form.addEventListener('submit', (e) => {
-            const nameInput = form.querySelector('input[name="name"]');
-            if (nameInput.value.trim() === '') {
-                e.preventDefault();
-                alert('Category name is required.');
-            }
-        });
+function toggleEdit(id, show) {
+    const readRow = document.querySelector(`.read-row-${id}`);
+    const editRow = document.querySelector(`.edit-row-${id}`);
+    
+    if (show) {
+        readRow.style.display = 'none';
+        editRow.style.display = 'table-row';
+    } else {
+        readRow.style.display = 'table-row';
+        editRow.style.display = 'none';
     }
-});
+}

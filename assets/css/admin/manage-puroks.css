@@ -1,0 +1,177 @@
+/* =========================================
+   Puroks Management Styles
+   ========================================= */
+
+/* Grid View */
+.purok-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.purok-card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+    padding: 1.5rem;
+    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.purok-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.purok-card.inactive {
+    opacity: 0.7;
+    background: var(--gray-50);
+}
+
+.purok-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--gray-100);
+    padding-bottom: 0.75rem;
+}
+
+.purok-header h3 {
+    margin: 0;
+    color: var(--green-900);
+    font-size: 1.25rem;
+}
+
+.purok-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.p-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.p-label {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+}
+
+.p-val {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gray-900);
+}
+
+.text-danger {
+    color: var(--red-500) !important;
+}
+
+.purok-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.purok-actions button {
+    flex: 1;
+}
+
+/* Detail View Layout */
+.back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: var(--green-600);
+    font-weight: 600;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.detail-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+}
+
+.detail-card h2 {
+    margin: 0 0 0.5rem 0;
+    color: var(--green-900);
+    font-size: 1.75rem;
+}
+
+.detail-card h3 {
+    margin-top: 0;
+    color: var(--green-800);
+    font-size: 1.15rem;
+    border-bottom: 2px solid var(--green-100);
+    padding-bottom: 0.5rem;
+}
+
+/* Personnel & Residents Lists */
+.personnel-list,
+.residents-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.person-item,
+.resident-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem;
+    background: var(--gray-50);
+    border-radius: 8px;
+}
+
+.person-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--green-100);
+    color: var(--green-700);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+}
+
+.person-info strong {
+    display: block;
+    color: var(--gray-900);
+}
+
+.person-info small {
+    color: var(--gray-500);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 900px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+}

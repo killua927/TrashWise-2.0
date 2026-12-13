@@ -1,5 +1,6 @@
 <?php
 $u = currentUser();
+$role = $_SESSION['role'] ?? 'resident'; // Safely get the role
 ?>
 <div class="tw-profile">
     <button class="tw-profile-trigger" id="profileTrigger">
@@ -12,7 +13,7 @@ $u = currentUser();
             <strong><?= e($u['first_name'] . ' ' . $u['last_name']) ?></strong>
             <small><?= e($u['email']) ?></small>
         </div>
-        <a href="<?= url('pages/' . $u['role'] . '/profile.php') ?>">My Profile</a>
+        <a href="<?= url('pages/' . $role . '/profile.php') ?>">My Profile</a>
         <a href="<?= url('pages/logout.php') ?>">Logout</a>
     </div>
 </div>

@@ -1,0 +1,169 @@
+/* =========================================
+   Disposal Locations Management Styles
+   ========================================= */
+
+.location-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* Sidebar Form */
+.location-sidebar .form-card {
+    position: sticky;
+    top: 90px;
+    background: #fff;
+    padding: 2rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    border-top: 5px solid var(--green-600);
+}
+.location-sidebar h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    color: var(--green-900);
+    font-size: 1.25rem;
+}
+
+/* Form Inputs */
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { 
+    display: block; 
+    font-weight: 600; 
+    font-size: 0.85rem; 
+    color: var(--gray-700); 
+    margin-bottom: 0.4rem; 
+}
+.form-group input, .form-group select {
+    width: 100%; 
+    padding: 0.75rem 1rem; 
+    border: 1px solid var(--gray-300); 
+    border-radius: 8px;
+    font-size: 0.95rem; 
+    font-family: inherit; 
+    background: var(--gray-50); 
+    transition: all 0.2s ease;
+}
+.form-group input:focus, .form-group select:focus {
+    outline: none; 
+    background: #fff;
+    border-color: var(--green-500); 
+    box-shadow: 0 0 0 3px rgba(46,125,50,0.1);
+}
+.form-actions { display: flex; gap: 0.5rem; margin-top: 1.5rem; }
+.form-actions button { flex: 1; }
+
+/* Main Grid */
+.location-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.loc-card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+}
+.loc-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+.loc-card.inactive {
+    opacity: 0.6;
+    background: var(--gray-50);
+}
+
+.loc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.loc-badge {
+    padding: 0.25rem 0.6rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+/* Type specific colors */
+.loc-badge.collection-point { background: #dcfce7; color: #166534; }
+.loc-badge.material-recovery-facility { background: #dbeafe; color: #1e40af; }
+.loc-badge.transfer-station { background: #fef3c7; color: #92400e; }
+.loc-badge.other { background: var(--gray-100); color: var(--gray-700); }
+
+.loc-title {
+    margin: 0 0 1rem 0;
+    font-size: 1.25rem;
+    color: var(--green-900);
+}
+
+.loc-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+.loc-info p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+.loc-info span { font-size: 1.1rem; }
+
+.loc-status {
+    border-top: 1px solid var(--gray-100);
+    padding-top: 1rem;
+    font-size: 0.85rem;
+    color: var(--gray-500);
+}
+.loc-status strong { color: var(--gray-800); }
+
+/* Utilities */
+.action-buttons { display: flex; gap: 0.25rem; }
+.btn-icon { 
+    background: #fff; border: 1px solid var(--gray-300); 
+    border-radius: 4px; width: 28px; height: 28px; 
+    display: grid; place-items: center; cursor: pointer; 
+    font-size: 0.9rem; transition: all 0.15s; padding: 0;
+}
+.btn-icon:hover { background: var(--gray-100); }
+.btn-icon.text-danger:hover { background: #fee2e2; border-color: var(--red-500); }
+
+@media (max-width: 900px) {
+    .location-layout { grid-template-columns: 1fr; }
+    .location-sidebar .form-card { position: static; }
+}
+
+.btn-map {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: #eff6ff;
+    color: #2563eb;
+    text-decoration: none;
+    padding: 0.6rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    border: 1px solid #bfdbfe;
+    transition: all 0.2s;
+}
+.btn-map:hover {
+    background: #dbeafe;
+    border-color: #93c5fd;
+}

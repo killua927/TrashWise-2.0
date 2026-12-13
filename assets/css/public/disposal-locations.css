@@ -13,3 +13,62 @@
 .tag { display: inline-block; background: var(--green-100); color: var(--green-700); padding: .2rem .6rem; border-radius: 4px; font-size: .75rem; font-weight: 600; margin-top: .5rem; }
 .announcement-detail { background: #fff; padding: 2rem; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
 .content { margin-top: 1.5rem; font-size: 1rem; line-height: 1.8; color: var(--gray-900); }
+
+.location-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+.location-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+    display: flex;
+    flex-direction: column;
+}
+.location-card h3 {
+    margin: 0 0 0.5rem;
+    color: var(--green-900);
+    font-size: 1.25rem;
+}
+.loc-type {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--green-700);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+.loc-address, .loc-hours {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    margin: 0 0 0.5rem;
+    line-height: 1.4;
+}
+.btn-map {
+    display: inline-block;
+    margin-top: auto; /* Pushes to bottom */
+    padding: 0.75rem 1rem;
+    background: #eff6ff;
+    color: #2563eb;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid #bfdbfe;
+    transition: background 0.2s;
+}
+.btn-map:hover {
+    background: #dbeafe;
+}
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
