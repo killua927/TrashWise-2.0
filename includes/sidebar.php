@@ -8,9 +8,9 @@ $current = basename($_SERVER['PHP_SELF']);
 $menus = [
     ROLE_RESIDENT => [
         ['dashboard', 'dashboard.php', '🏠', 'Dashboard'],
-        ['report-waste', 'report-waste.php', '📝', 'Report Waste'],
-        ['my-reports', 'my-reports.php', '📂', 'My Reports'],
-        ['request-collection', 'request-collection.php', '🚛', 'Request Collection'],
+        ['my-reports', 'my-reports.php', '📝', 'My Reports'],
+        ['collection-schedule', 'collection-schedule.php', '📅', 'Collection Schedule'],
+        ['announcements', 'announcements.php', '📢', 'Announcements'],
         ['my-requests', 'my-requests.php', '📦', 'My Requests'],
         ['notifications', 'notifications.php', '🔔', 'Notifications'],
         ['profile', 'profile.php', '👤', 'Profile'],
