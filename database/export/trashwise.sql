@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 13, 2026 at 05:52 AM
+-- Generation Time: Dec 13, 2026 at 11:19 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -106,7 +106,84 @@ INSERT INTO `audit_logs` (`log_id`, `user_id`, `action`, `entity_type`, `entity_
 (33, 1, 'LOGOUT', 'user', 1, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 12:20:42'),
 (34, 6, 'LOGIN_FAILED', 'user', 6, 'Failed login attempt', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 12:20:47'),
 (35, 6, 'LOGIN', 'user', 6, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 12:20:51'),
-(36, 6, 'CREATE_REPORT', 'report', 1, 'Created report WR-20261213-F091D4', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 12:35:53');
+(36, 6, 'CREATE_REPORT', 'report', 1, 'Created report WR-20261213-F091D4', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 12:35:53'),
+(37, 6, 'UPDATE_REPORT', 'report', 1, 'Resident edited report', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 13:12:49'),
+(38, 6, 'LOGIN', 'user', 6, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 13:21:18'),
+(39, 6, 'CREATE_REQUEST', 'request', 1, 'Created request CR-20261213-AF41A3', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 14:13:20'),
+(40, 6, 'LOGOUT', 'user', 6, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 14:15:15'),
+(41, 1, 'LOGIN', 'user', 1, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 14:15:23'),
+(42, 1, 'LOGOUT', 'user', 1, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 14:15:54'),
+(43, 6, 'LOGIN', 'user', 6, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 14:16:00'),
+(44, 6, 'LOGOUT', 'user', 6, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 14:21:31'),
+(45, 4, 'LOGIN', 'user', 4, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 14:22:10'),
+(46, 4, 'LOGOUT', 'user', 4, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 14:56:47'),
+(47, 6, 'LOGIN', 'user', 6, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 14:56:52'),
+(48, 6, 'LOGOUT', 'user', 6, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 14:57:01'),
+(49, 4, 'LOGIN', 'user', 4, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 14:57:07'),
+(50, 4, 'LOGOUT', 'user', 4, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 15:25:25'),
+(51, 6, 'LOGIN', 'user', 6, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 15:25:30'),
+(52, 6, 'LOGOUT', 'user', 6, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 15:26:49'),
+(53, 4, 'LOGIN', 'user', 4, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 15:26:55'),
+(54, 4, 'LOGOUT', 'user', 4, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 15:33:13'),
+(55, 6, 'LOGIN', 'user', 6, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 15:33:17'),
+(56, 6, 'LOGOUT', 'user', 6, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 15:33:41'),
+(57, 4, 'LOGIN', 'user', 4, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 15:48:12'),
+(58, 4, 'LOGOUT', 'user', 4, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 15:49:36'),
+(59, 6, 'LOGIN', 'user', 6, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 15:49:40'),
+(60, 6, 'LOGOUT', 'user', 6, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 15:50:08'),
+(61, 1, 'LOGIN', 'user', 1, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 15:50:15'),
+(62, 1, 'LOGOUT', 'user', 1, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 15:50:26'),
+(63, 4, 'LOGIN', 'user', 4, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 15:50:33'),
+(64, 4, 'LOGOUT', 'user', 4, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 16:10:06'),
+(65, 4, 'LOGIN', 'user', 4, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 16:10:14'),
+(66, 4, 'LOGOUT', 'user', 4, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 16:12:27'),
+(67, 4, 'LOGIN', 'user', 4, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 16:12:33'),
+(68, 4, 'LOGOUT', 'user', 4, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 16:19:17'),
+(69, 6, 'LOGIN', 'user', 6, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 16:19:25'),
+(70, 6, 'LOGOUT', 'user', 6, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 16:19:34'),
+(71, 7, 'REGISTER', 'user', 7, 'Resident registered', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 16:20:31'),
+(72, 7, 'LOGIN', 'user', 7, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 16:20:39'),
+(73, 7, 'LOGOUT', 'user', 7, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 16:21:49'),
+(74, 4, 'LOGIN', 'user', 4, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 16:22:03'),
+(75, 4, 'LOGOUT', 'user', 4, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 17:18:35'),
+(76, 6, 'LOGIN', 'user', 6, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 17:18:41'),
+(77, 6, 'LOGOUT', 'user', 6, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 17:18:44'),
+(78, 1, 'LOGIN', 'user', 1, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 17:18:50'),
+(79, 1, 'LOGOUT', 'user', 1, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 17:18:55'),
+(80, 4, 'LOGIN', 'user', 4, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 17:19:10'),
+(81, 4, 'LOGOUT', 'user', 4, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 17:20:37'),
+(82, 2, 'LOGIN', 'user', 2, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 17:21:14'),
+(83, 2, 'UPDATE_REPORT', 'report', 2, 'Status → in_progress', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 17:32:33'),
+(84, 4, 'LOGIN', 'user', 4, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 17:34:30'),
+(85, 4, 'LOGOUT', 'user', 4, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 17:34:53'),
+(86, 7, 'LOGIN', 'user', 7, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 17:35:05'),
+(87, 7, 'LOGOUT', 'user', 7, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 17:35:23'),
+(88, 4, 'LOGIN', 'user', 4, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 17:35:41'),
+(89, 2, 'CREATE_SCHEDULE', 'schedule', 5, 'Created schedule for Purok 1', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 18:01:07');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `collection_logs`
+--
+
+CREATE TABLE `collection_logs` (
+  `log_id` int(10) UNSIGNED NOT NULL,
+  `schedule_id` int(10) UNSIGNED NOT NULL,
+  `purok_id` tinyint(3) UNSIGNED NOT NULL,
+  `collection_date` date NOT NULL,
+  `status` enum('completed','missed') NOT NULL DEFAULT 'completed',
+  `notes` varchar(255) DEFAULT NULL,
+  `recorded_by` int(10) UNSIGNED NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `collection_logs`
+--
+
+INSERT INTO `collection_logs` (`log_id`, `schedule_id`, `purok_id`, `collection_date`, `status`, `notes`, `recorded_by`, `created_at`) VALUES
+(1, 5, 1, '2026-12-13', 'completed', NULL, 4, '2026-12-13 18:12:35');
 
 -- --------------------------------------------------------
 
@@ -122,6 +199,7 @@ CREATE TABLE `collection_requests` (
   `purok_id` tinyint(3) UNSIGNED NOT NULL,
   `street` varchar(128) DEFAULT NULL,
   `landmark` varchar(128) DEFAULT NULL,
+  `map_link` varchar(500) DEFAULT NULL,
   `description` text NOT NULL,
   `quantity` varchar(64) DEFAULT NULL,
   `access_notes` varchar(255) DEFAULT NULL,
@@ -134,6 +212,13 @@ CREATE TABLE `collection_requests` (
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `collection_requests`
+--
+
+INSERT INTO `collection_requests` (`request_id`, `reference_no`, `requester_id`, `category_id`, `purok_id`, `street`, `landmark`, `map_link`, `description`, `quantity`, `access_notes`, `preferred_date`, `status`, `assigned_to`, `assigned_at`, `rejection_reason`, `completed_at`, `created_at`, `updated_at`) VALUES
+(1, 'CR-20261213-AF41A3', 6, 7, 3, 'cadulawan Centro', 'basketabll court', 'https://www.google.com/maps/@10.2512619,123.7905593,64a,75y,3.19h,85.13t/data=!3m7!1e1!3m5!1sBmeNONvokM0AMc98QkfKxw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D4.8668846415367%26panoid%3DBmeNONvokM0AMc98QkfKxw%26yaw%3D3.1932344689435013!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D', 'Collection', '3 bag', 's', '2026-12-13', 'submitted', NULL, NULL, NULL, NULL, '2026-12-13 14:13:20', '2026-12-13 14:13:20');
 
 -- --------------------------------------------------------
 
@@ -182,8 +267,18 @@ CREATE TABLE `notifications` (
 --
 
 INSERT INTO `notifications` (`notification_id`, `user_id`, `title`, `message`, `type`, `link_url`, `is_read`, `created_at`) VALUES
-(1, 6, 'Welcome to TrashWise', 'Your account has been created. You can now report waste concerns and request collection.', 'system', '/pages/resident/dashboard.php', 0, '2026-12-12 22:04:06'),
-(2, 6, 'Report Received', 'Your report WR-20261213-F091D4 has been received and will be reviewed by barangay staff.', 'submission', '/pages/resident/report-details.php?id=1', 0, '2026-12-13 12:35:53');
+(1, 6, 'Welcome to TrashWise', 'Your account has been created. You can now report waste concerns and request collection.', 'system', '/pages/resident/dashboard.php', 1, '2026-12-12 22:04:06'),
+(2, 6, 'Report Received', 'Your report WR-20261213-F091D4 has been received and will be reviewed by barangay staff.', 'submission', '/pages/resident/report-details.php?id=1', 1, '2026-12-13 12:35:53'),
+(3, 6, 'Request Received', 'Your collection request CR-20261213-AF41A3 has been received.', 'submission', '/pages/resident/my-requests.php', 1, '2026-12-13 14:13:20'),
+(4, 2, 'New Collection Request', 'New collection request CR-20261213-AF41A3 awaiting review.', 'submission', '/pages/staff/manage-requests.php', 1, '2026-12-13 14:13:21'),
+(5, 7, 'Welcome to TrashWise', 'Your account has been created. You can now report waste concerns and request collection.', 'system', '/pages/resident/dashboard.php', 0, '2026-12-13 16:20:31'),
+(6, 7, 'Report Received', 'Your report WR-20261213-B88575 has been received.', 'submission', '/pages/resident/my-reports.php', 0, '2026-12-13 16:21:27'),
+(7, 4, 'New Report in Your Purok', 'Report WR-20261213-B88575 was submitted in your purok.', 'submission', '/pages/purok-officer/report-details.php?id=2', 1, '2026-12-13 16:21:27'),
+(8, 7, 'Report Status Update', 'Your report WR-20261213-B88575 has been verified by your Purok Officer and forwarded to the waste management staff for further processing.', 'status_change', '/pages/resident/report-details.php?id=2', 0, '2026-12-13 16:47:20'),
+(9, 2, 'Verified Report Ready', 'Report WR-20261213-B88575 has been verified by the Purok Officer and is ready for assignment.', 'verification', '/pages/staff/manage-reports.php', 1, '2026-12-13 16:47:20'),
+(10, 7, 'Report Update', 'Your report WR-20261213-B88575 has been reviewed by staff. New status: In Progress | Note: on going jiust wait. thank you', 'status_change', '/pages/resident/report-details.php?id=2', 0, '2026-12-13 17:32:33'),
+(11, 4, 'Verified Report Update', 'The report you verified (WR-20261213-B88575) has been updated by staff. New status: In Progress', 'status_change', '/pages/purok-officer/report-details.php?id=2', 1, '2026-12-13 17:32:33'),
+(12, 2, 'Collection Completed', 'Collection completed successfully for Purok 1. The assigned Purok Officer has confirmed that today\'s scheduled collection has been completed.', 'system', '/pages/staff/collection-monitor.php', 1, '2026-12-13 18:12:35');
 
 -- --------------------------------------------------------
 
@@ -236,6 +331,13 @@ CREATE TABLE `report_attachments` (
   `file_size` int(10) UNSIGNED NOT NULL,
   `uploaded_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `report_attachments`
+--
+
+INSERT INTO `report_attachments` (`attachment_id`, `report_id`, `file_path`, `file_type`, `file_size`, `uploaded_at`) VALUES
+(1, 1, 'report-evidence/47c2168ae71a83db5bd3253c.png', 'image/png', 63171, '2026-12-13 13:12:49');
 
 -- --------------------------------------------------------
 
@@ -299,7 +401,8 @@ CREATE TABLE `schedules` (
 
 INSERT INTO `schedules` (`schedule_id`, `purok_id`, `day_of_week`, `time_slot`, `waste_type`, `notes`, `is_active`, `created_by`, `created_at`) VALUES
 (3, 3, 1, '8:00 am', 'Mixed', '', 1, 1, '2026-12-13 11:09:09'),
-(4, 4, 2, '6:00am', 'Mixed', '', 1, 1, '2026-12-13 11:09:45');
+(4, 4, 2, '6:00am', 'Mixed', '', 1, 1, '2026-12-13 11:09:45'),
+(5, 1, 0, '8:00p,', 'Mixed', 'coming soon', 1, 2, '2026-12-13 18:01:07');
 
 -- --------------------------------------------------------
 
@@ -323,7 +426,11 @@ CREATE TABLE `status_history` (
 --
 
 INSERT INTO `status_history` (`history_id`, `entity_type`, `entity_id`, `old_status`, `new_status`, `changed_by`, `reason`, `created_at`) VALUES
-(1, 'report', 1, NULL, 'submitted', 6, 'Report submitted', '2026-12-13 12:35:53');
+(1, 'report', 1, NULL, 'submitted', 6, 'Report submitted', '2026-12-13 12:35:53'),
+(2, 'request', 1, NULL, 'submitted', 6, 'Request submitted', '2026-12-13 14:13:20'),
+(3, 'report', 2, NULL, 'submitted', 7, 'Report submitted', '2026-12-13 16:21:27'),
+(4, 'report', 2, 'submitted', 'verified', 4, NULL, '2026-12-13 16:47:20'),
+(5, 'report', 2, 'verified', 'in_progress', 2, 'on going jiust wait. thank you', '2026-12-13 17:32:33');
 
 -- --------------------------------------------------------
 
@@ -380,12 +487,13 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`user_id`, `role_id`, `purok_id`, `first_name`, `middle_name`, `last_name`, `username`, `email`, `phone`, `address`, `password_hash`, `profile_photo`, `is_active`, `email_verified`, `is_self_registered`, `last_login_at`, `created_at`, `updated_at`) VALUES
-(1, 5, NULL, 'Jaylord', NULL, 'Laslas', 'jaylord', 'jaylord@gmail.com', NULL, 'Cadulawan', '$2y$10$gLJJikP7rJRdZcjs35o9dO.AXNnxCoh2k.X524wlyHgXLaqMrN7wi', NULL, 1, 1, 0, '2026-12-13 12:20:28', '2026-12-12 20:31:27', '2026-12-13 12:20:28'),
-(2, 4, NULL, 'David', NULL, 'Unabia', 'unabia', 'unabia@gmail.com', NULL, 'Cadulawan', '$2y$10$jQlfBWWnxOzLZGO7l6G/z.6opuwjz09mfPZ549YitmNT/eNIElexu', NULL, 1, 1, 0, NULL, '2026-12-12 20:31:28', '2026-12-12 20:32:10'),
+(1, 5, NULL, 'Jaylord', NULL, 'Laslas', 'jaylord', 'jaylord@gmail.com', NULL, 'Cadulawan', '$2y$10$gLJJikP7rJRdZcjs35o9dO.AXNnxCoh2k.X524wlyHgXLaqMrN7wi', NULL, 1, 1, 0, '2026-12-13 17:18:50', '2026-12-12 20:31:27', '2026-12-13 17:18:50'),
+(2, 4, NULL, 'David', NULL, 'Unabia', 'unabia', 'unabia@gmail.com', NULL, 'Cadulawan', '$2y$10$jQlfBWWnxOzLZGO7l6G/z.6opuwjz09mfPZ549YitmNT/eNIElexu', NULL, 1, 1, 0, '2026-12-13 17:21:14', '2026-12-12 20:31:28', '2026-12-13 17:21:14'),
 (3, 3, NULL, 'Algaba', NULL, 'Algabas', 'algaba', 'algaba@gmail.com', NULL, 'Cadulawan', '$2y$10$rE8Dt.LDp0SL8aaeCb/KjeYuDtLVSvYygyH9HSe/MfhgCNcIKYuxu', NULL, 1, 1, 0, NULL, '2026-12-12 20:31:28', '2026-12-12 20:32:10'),
-(4, 2, 1, 'Jelian', NULL, 'Jelians', 'jelian', 'jelian@gmail.com', NULL, 'cadulawan purok 1 aning', '$2y$10$X3hY2ngmsz7a6kdHhwhY0.7sJhLmPNJiANl4OkCFLhvIsTOUNQa42', NULL, 1, 1, 0, NULL, '2026-12-12 20:31:28', '2026-12-12 20:32:11'),
+(4, 2, 1, 'Jelian', NULL, 'Jelians', 'jelian', 'jelian@gmail.com', NULL, 'cadulawan purok 1 aning', '$2y$10$X3hY2ngmsz7a6kdHhwhY0.7sJhLmPNJiANl4OkCFLhvIsTOUNQa42', NULL, 1, 1, 0, '2026-12-13 17:35:41', '2026-12-12 20:31:28', '2026-12-13 17:35:41'),
 (5, 1, 1, 'Cabillo', NULL, 'Cabillos', 'cabillo', 'cabillo@gmail.com', NULL, 'cadulawan purok 1 aning', '$2y$10$YZpxgyeVecqh8WnDC8MNFuN2B/1LR.h/tY4qosV4BXjzuV1mApQRi', NULL, 1, 1, 0, NULL, '2026-12-12 20:31:28', '2026-12-12 20:32:11'),
-(6, 1, 13, 'denise', NULL, 'cana', 'denise', 'denise@gmail.com', '09999999999', 'Purok 13, 068', '$2y$10$5aQOcD5ZRbtoXtPX8wXR2uhWbGlM.u6avutBH1ts4yZNDEI17UYCG', NULL, 1, 0, 0, '2026-12-13 12:20:51', '2026-12-12 22:04:06', '2026-12-13 12:20:51');
+(6, 1, 13, 'denise', NULL, 'cana', 'denise', 'denise@gmail.com', '09267630945', 'Purok 13, 068', '$2y$10$5aQOcD5ZRbtoXtPX8wXR2uhWbGlM.u6avutBH1ts4yZNDEI17UYCG', NULL, 1, 0, 0, '2026-12-13 17:18:41', '2026-12-12 22:04:06', '2026-12-13 17:18:41'),
+(7, 1, 1, 'jaylordd', NULL, 'jaylords', 'jaylordd', 'jaylordd@gmail.com', '09999999999', 'aning', '$2y$10$NChFiQznilQeHqaJaqp32uOIh5sehGmn5Jgba0B1yhf7pI5EGI1Ga', NULL, 1, 0, 1, '2026-12-13 17:35:05', '2026-12-13 16:20:30', '2026-12-13 17:35:05');
 
 -- --------------------------------------------------------
 
@@ -450,7 +558,8 @@ CREATE TABLE `waste_reports` (
 --
 
 INSERT INTO `waste_reports` (`report_id`, `reference_no`, `reporter_id`, `category_id`, `purok_id`, `street`, `landmark`, `map_link`, `description`, `status`, `priority`, `assigned_to`, `assigned_at`, `verified_by`, `verified_at`, `po_verified_at`, `completed_at`, `created_at`, `updated_at`) VALUES
-(1, 'WR-20261213-F091D4', 6, 1, 13, 'cadulawan Centro', 'basketabll court', 'https://www.google.com/maps/@10.2700543,123.7749481,298a,75y,101.71h,66.76t/data=!3m7!1e1!3m5!1sDTKXtmjRRFHtcePbaZVFgA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D23.237223191603036%26panoid%3DDTKXtmjRRFHtcePbaZVFgA%26yaw%3D101.70635285835755!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D', 'patakag labay', 'submitted', 'high', NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-13 12:35:53', '2026-12-13 12:35:53');
+(1, 'WR-20261213-F091D4', 6, 1, 13, 'cadulawan Centro', 'basketabll court', 'https://www.google.com/maps/@10.2700543,123.7749481,298a,75y,101.71h,66.76t/data=!3m7!1e1!3m5!1sDTKXtmjRRFHtcePbaZVFgA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D23.237223191603036%26panoid%3DDTKXtmjRRFHtcePbaZVFgA%26yaw%3D101.70635285835755!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D', 'patakag labay', 'submitted', 'high', NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-13 12:35:53', '2026-12-13 12:35:53'),
+(2, 'WR-20261213-B88575', 7, 2, 1, 'cadulawan Centro', 'basketabll court', 'https://www.google.com/maps/@10.2700543,123.7749481,298a,75y,101.71h,66.76t/data=!3m7!1e1!3m5!1sDTKXtmjRRFHtcePbaZVFgA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D23.237223191603036%26panoid%3DDTKXtmjRRFHtcePbaZVFgA%26yaw%3D101.70635285835755!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D', 'hugaw kaau', 'in_progress', 'normal', NULL, NULL, 4, '2026-12-13 16:47:20', '2026-12-13 16:47:20', NULL, '2026-12-13 16:21:27', '2026-12-13 17:32:33');
 
 --
 -- Indexes for dumped tables
@@ -472,6 +581,15 @@ ALTER TABLE `audit_logs`
   ADD KEY `idx_audit_user` (`user_id`),
   ADD KEY `idx_audit_action` (`action`),
   ADD KEY `idx_audit_time` (`created_at`);
+
+--
+-- Indexes for table `collection_logs`
+--
+ALTER TABLE `collection_logs`
+  ADD PRIMARY KEY (`log_id`),
+  ADD UNIQUE KEY `uq_collection_log` (`schedule_id`,`collection_date`),
+  ADD KEY `idx_cl_purok` (`purok_id`),
+  ADD KEY `idx_cl_recorded_by` (`recorded_by`);
 
 --
 -- Indexes for table `collection_requests`
@@ -594,13 +712,19 @@ ALTER TABLE `announcements`
 -- AUTO_INCREMENT for table `audit_logs`
 --
 ALTER TABLE `audit_logs`
-  MODIFY `log_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+  MODIFY `log_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=90;
+
+--
+-- AUTO_INCREMENT for table `collection_logs`
+--
+ALTER TABLE `collection_logs`
+  MODIFY `log_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `collection_requests`
 --
 ALTER TABLE `collection_requests`
-  MODIFY `request_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `request_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `disposal_locations`
@@ -612,13 +736,13 @@ ALTER TABLE `disposal_locations`
 -- AUTO_INCREMENT for table `notifications`
 --
 ALTER TABLE `notifications`
-  MODIFY `notification_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `notification_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `report_attachments`
 --
 ALTER TABLE `report_attachments`
-  MODIFY `attachment_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `attachment_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `request_attachments`
@@ -636,19 +760,19 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT for table `schedules`
 --
 ALTER TABLE `schedules`
-  MODIFY `schedule_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `schedule_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `status_history`
 --
 ALTER TABLE `status_history`
-  MODIFY `history_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `history_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `user_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `waste_categories`
@@ -660,7 +784,7 @@ ALTER TABLE `waste_categories`
 -- AUTO_INCREMENT for table `waste_reports`
 --
 ALTER TABLE `waste_reports`
-  MODIFY `report_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `report_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Constraints for dumped tables
@@ -677,6 +801,14 @@ ALTER TABLE `announcements`
 --
 ALTER TABLE `audit_logs`
   ADD CONSTRAINT `fk_audit_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE SET NULL;
+
+--
+-- Constraints for table `collection_logs`
+--
+ALTER TABLE `collection_logs`
+  ADD CONSTRAINT `fk_cl_purok` FOREIGN KEY (`purok_id`) REFERENCES `puroks` (`purok_id`),
+  ADD CONSTRAINT `fk_cl_recorded_by` FOREIGN KEY (`recorded_by`) REFERENCES `users` (`user_id`),
+  ADD CONSTRAINT `fk_cl_schedule` FOREIGN KEY (`schedule_id`) REFERENCES `schedules` (`schedule_id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `collection_requests`

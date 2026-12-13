@@ -7,40 +7,98 @@ require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/auth.php';
 startSecureSession();
 requireRole(ROLE_STAFF);
+
 $pdo = db();
-$rows = $pdo->query('
-    SELECT r.report_id, r.reference_no, r.status, r.created_at, r.assigned_at,
-           c.name AS category_name, p.name AS purok_name,
-           CONCAT(a.first_name," ",a.last_name) AS assignee_name
-    FROM waste_reports r
-    JOIN waste_categories c ON c.category_id=r.category_id
-    JOIN puroks p ON p.purok_id=r.purok_id
-    LEFT JOIN users a ON a.user_id=r.assigned_to
-    WHERE r.status IN ("assigned","in_progress","completed")
-    ORDER BY r.assigned_at DESC LIMIT 100
+
+// Fetch completed logs
+$logs = $pdo->query('
+    SELECT cl.*, s.waste_type, s.time_slot, p.name AS purok_name,
+           CONCAT(u.first_name, " ", u.last_name) AS officer_name
+    FROM collection_logs cl
+    JOIN schedules s ON s.schedule_id = cl.schedule_id
+    JOIN puroks p ON p.purok_id = cl.purok_id
+    JOIN users u ON u.user_id = cl.recorded_by
+    ORDER BY cl.created_at DESC
 ')->fetchAll();
+
+// Fetch pending schedules for today (Example logic: schedules for today's day of week with no log for today)
+$todayDay = (int)date('w');
+$todayDate = date('Y-m-d');
+$pendingStmt = $pdo->prepare('
+    SELECT s.*, p.name AS purok_name
+    FROM schedules s
+    JOIN puroks p ON p.purok_id = s.purok_id
+    LEFT JOIN collection_logs cl ON cl.schedule_id = s.schedule_id AND cl.collection_date = ?
+    WHERE s.is_active = 1 AND s.day_of_week = ? AND cl.log_id IS NULL
+');
+$pendingStmt->execute([$todayDate, $todayDay]);
+$pending = $pendingStmt->fetchAll();
 
 $pageTitle = 'Collection Monitor';
 $extraCss = [asset('css/staff/collection-monitor.css')];
 $extraJs  = [asset('js/staff/collection-monitor.js')];
 include __DIR__ . '/../../includes/header.php';
 ?>
-<div class="page-head"><h1>Collection Monitor</h1></div>
-<?php if (empty($rows)): ?><p class="empty">No active collection tasks.</p>
-<?php else: ?>
-<table class="table">
-<thead><tr><th>Ref</th><th>Category</th><th>Purok</th><th>Assignee</th><th>Status</th><th>Assigned</th></tr></thead>
-<tbody>
-<?php foreach ($rows as $r): ?>
-    <tr>
-        <td><code><?= e($r['reference_no']) ?></code></td>
-        <td><?= e($r['category_name']) ?></td>
-        <td><?= e($r['purok_name']) ?></td>
-        <td><?= e($r['assignee_name'] ?? '—') ?></td>
-        <td><span class="badge <?= statusBadgeClass($r['status']) ?>"><?= e(statusLabel($r['status'])) ?></span></td>
-        <td><?= e($r['assigned_at'] ? timeAgo($r['assigned_at']) : '—') ?></td>
-    </tr>
-<?php endforeach; ?>
-</tbody></table>
-<?php endif; ?>
+<div class="page-head">
+    <h1>Collection Monitor</h1>
+    <p>Track today's pending collections and view confirmed logs from Purok Officers.</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card" style="border-left-color: var(--yellow-500);">
+        <span class="stat-label">Pending Today</span>
+        <span class="stat-value"><?= count($pending) ?></span>
+    </div>
+    <div class="stat-card" style="border-left-color: var(--green-600);">
+        <span class="stat-label">Total Logged</span>
+        <span class="stat-value"><?= count($logs) ?></span>
+    </div>
+</div>
+
+<div class="table-card" style="margin-bottom: 2rem;">
+    <h2 style="margin-top:0; color:var(--green-900);">Pending Collections (Today)</h2>
+    <?php if (empty($pending)): ?>
+        <p class="empty" style="padding:1rem; color:var(--gray-500);">All scheduled collections for today are completed.</p>
+    <?php else: ?>
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>Purok</th><th>Time Slot</th><th>Waste Type</th><th>Status</th></tr></thead>
+                <tbody>
+                <?php foreach ($pending as $p): ?>
+                    <tr>
+                        <td><?= e($p['purok_name']) ?></td>
+                        <td><?= e($p['time_slot']) ?></td>
+                        <td><?= e($p['waste_type']) ?></td>
+                        <td><span class="badge badge-warning">Pending P.O. Confirmation</span></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
+</div>
+
+<div class="table-card">
+    <h2 style="margin-top:0; color:var(--green-900);">Completion Logs</h2>
+    <?php if (empty($logs)): ?>
+        <p class="empty" style="padding:1rem; color:var(--gray-500);">No collections logged yet.</p>
+    <?php else: ?>
+        <div class="table-responsive">
+            <table class="table">
+                <thead><tr><th>Date Collected</th><th>Purok</th><th>Recorded By</th><th>Notes</th></tr></thead>
+                <tbody>
+                <?php foreach ($logs as $l): ?>
+                    <tr>
+                        <td><?= e(formatDate($l['collection_date'])) ?></td>
+                        <td><?= e($l['purok_name']) ?></td>
+                        <td><?= e($l['officer_name']) ?></td>
+                        <td><?= e($l['notes'] ?: '—') ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
+</div>
+
 <?php include __DIR__ . '/../../includes/footer.php'; ?>

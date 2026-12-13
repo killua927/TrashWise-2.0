@@ -1,13 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const actionSelect = document.querySelector('select[name="action"]');
-    const reasonField = document.querySelector('textarea[name="reason"]');
-    
-    if (actionSelect && reasonField) {
+    const actionSelect = document.getElementById('verifyActionSelect');
+    const reasonGroup = document.getElementById('reasonGroup');
+
+    if (actionSelect && reasonGroup) {
         actionSelect.addEventListener('change', () => {
-            if (actionSelect.value === 'verified') {
-                reasonField.required = false;
+            if (actionSelect.value === 'invalid') {
+                reasonGroup.style.display = 'block';
+                reasonGroup.querySelector('textarea').required = true;
             } else {
-                reasonField.required = true;
+                reasonGroup.style.display = 'none';
+                reasonGroup.querySelector('textarea').required = false;
             }
         });
     }

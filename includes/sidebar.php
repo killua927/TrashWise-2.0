@@ -1,8 +1,6 @@
 <?php
-/**
- * Role-aware sidebar with modern design and Home link.
- */
 $role = currentRole();
+$folderRole = str_replace('_', '-', $role);
 $current = basename($_SERVER['PHP_SELF']);
 
 $menus = [
@@ -17,8 +15,10 @@ $menus = [
     ],
     ROLE_PUROK_OFFICER => [
         ['dashboard', 'dashboard.php', '🏠', 'Dashboard'],
+        ['collection-today', 'collection-today.php', '🗑️', 'Collection Today'],
         ['verify-reports', 'verify-reports.php', '✅', 'Verify Reports'],
-        ['markers', 'markers.php', '📍', 'Area Markers'],
+        ['collection-schedule', 'collection-schedule.php', '📅', 'Collection Schedule'],
+        ['announcements', 'announcements.php', '📢', 'Announcements'],
         ['notifications', 'notifications.php', '🔔', 'Notifications'],
         ['profile', 'profile.php', '👤', 'Profile'],
     ],
@@ -70,7 +70,7 @@ $items = $menus[$role] ?? [];
 
             <?php foreach ($items as [$key, $file, $icon, $label]):
                 $isActive = $current === $file; ?>
-                <a class="tw-nav-item <?= $isActive ? 'active' : '' ?>" href="<?= url("pages/$role/$file") ?>">
+                <a class="tw-nav-item <?= $isActive ? 'active' : '' ?>" href="<?= url("pages/$folderRole/$file") ?>">
                     <span class="tw-nav-icon"><?= $icon ?></span>
                     <span class="tw-nav-label"><?= e($label) ?></span>
                 </a>

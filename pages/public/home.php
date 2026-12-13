@@ -3,7 +3,7 @@ require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../includes/session.php';
 require_once __DIR__ . '/../../includes/helpers.php';
 require_once __DIR__ . '/../../includes/functions.php';
-require_once __DIR__ . '/../../includes/auth.php'; 
+require_once __DIR__ . '/../../includes/auth.php';
 
 
 startSecureSession();
@@ -46,16 +46,12 @@ $announcements = $pdo->query('
             <a href="<?= url('pages/public/announcements.php') ?>">Announcements</a>
             <a href="<?= url('pages/public/waste-guide.php') ?>">Waste Guide</a>
             <a href="<?= url('pages/public/disposal-locations.php') ?>">Locations</a>
-
             <div class="nav-divider"></div>
-
             <?php if (isLoggedIn()): ?>
-                <!-- User is logged in: Show Dashboard and Profile -->
-                <?php $role = currentRole(); ?>
+                <?php $role = str_replace('_', '-', currentRole());  ?>
                 <a href="<?= url("pages/$role/dashboard.php") ?>" class="btn-primary">Dashboard</a>
                 <a href="<?= url("pages/$role/profile.php") ?>" class="btn-outline">Profile</a>
             <?php else: ?>
-                <!-- User is a guest: Show Login and Register -->
                 <a href="<?= url('pages/login.php') ?>" class="btn-primary">Login</a>
                 <a href="<?= url('pages/register.php') ?>" class="btn-outline">Register</a>
             <?php endif; ?>
@@ -186,7 +182,8 @@ $announcements = $pdo->query('
                     <span class="tw-brand-text">TrashWise</span>
                 </a>
                 <p>A web-based waste reporting, collection request, and monitoring system for <?= e(BARANGAY_NAME) ?>,
-                    <?= e(MUNICIPALITY) ?>.</p>
+                    <?= e(MUNICIPALITY) ?>.
+                </p>
             </div>
             <div class="footer-links">
                 <h4>Quick Links</h4>

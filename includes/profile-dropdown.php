@@ -1,6 +1,8 @@
 <?php
 $u = currentUser();
-$role = $_SESSION['role'] ?? 'resident'; // Safely get the role
+$role = $_SESSION['role'] ?? 'resident';
+// Convert 'purok_officer' to 'purok-officer'
+$urlRole = str_replace('_', '-', $role); 
 ?>
 <div class="tw-profile">
     <button class="tw-profile-trigger" id="profileTrigger">
@@ -13,7 +15,8 @@ $role = $_SESSION['role'] ?? 'resident'; // Safely get the role
             <strong><?= e($u['first_name'] . ' ' . $u['last_name']) ?></strong>
             <small><?= e($u['email']) ?></small>
         </div>
-        <a href="<?= url('pages/' . $role . '/profile.php') ?>">My Profile</a>
+        <!-- Use $urlRole instead of $role -->
+        <a href="<?= url('pages/' . $urlRole . '/profile.php') ?>">My Profile</a>
         <a href="<?= url('pages/logout.php') ?>">Logout</a>
     </div>
 </div>

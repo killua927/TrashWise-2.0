@@ -1,0 +1,45 @@
+.task-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.task-card {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-left: 4px solid var(--yellow-500);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.task-info h3 {
+    margin: 0 0 0.5rem;
+    color: var(--green-900);
+    font-size: 1.2rem;
+}
+
+.task-info p {
+    margin: 0;
+    color: var(--gray-600);
+    font-weight: 500;
+}
+
+.table-card {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--gray-200);
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--gray-500);
+}
+.empty-state span { font-size: 3rem; display: block; margin-bottom: 1rem; }
+.empty-state h3 { margin: 0 0 0.5rem; color: var(--gray-700); }
