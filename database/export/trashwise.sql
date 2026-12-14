@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 13, 2026 at 01:16 PM
+-- Generation Time: Dec 14, 2026 at 05:49 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -173,7 +173,13 @@ INSERT INTO `audit_logs` (`log_id`, `user_id`, `action`, `entity_type`, `entity_
 (99, 3, 'LOGIN', 'user', 3, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 20:14:09'),
 (100, 3, 'LOGOUT', 'user', 3, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 20:14:32'),
 (101, 2, 'LOGIN', 'user', 2, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 20:14:43'),
-(102, 2, 'LOGOUT', 'user', 2, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 20:15:01');
+(102, 2, 'LOGOUT', 'user', 2, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-13 20:15:01'),
+(103, 7, 'LOGIN', 'user', 7, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-14 11:49:45'),
+(104, 7, 'LOGOUT', 'user', 7, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-14 11:50:14'),
+(105, 1, 'LOGIN', 'user', 1, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-14 11:50:23'),
+(106, 1, 'LOGOUT', 'user', 1, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-14 12:15:50'),
+(107, 7, 'LOGIN', 'user', 7, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-14 12:16:19'),
+(108, 7, 'LOGOUT', 'user', 7, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-14 12:23:59');
 
 -- --------------------------------------------------------
 
@@ -449,6 +455,28 @@ INSERT INTO `status_history` (`history_id`, `entity_type`, `entity_id`, `old_sta
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `suggestions`
+--
+
+CREATE TABLE `suggestions` (
+  `suggestion_id` int(10) UNSIGNED NOT NULL,
+  `user_id` int(10) UNSIGNED DEFAULT NULL,
+  `email` varchar(128) NOT NULL,
+  `message` text NOT NULL,
+  `status` enum('pending','reviewed','archived') NOT NULL DEFAULT 'pending',
+  `created_at` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `suggestions`
+--
+
+INSERT INTO `suggestions` (`suggestion_id`, `user_id`, `email`, `message`, `status`, `created_at`) VALUES
+(1, 7, 'jaylordd@gmail.com', 'improve and provide gps mapping', 'archived', '2026-12-14 11:50:11');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `system_settings`
 --
 
@@ -501,13 +529,13 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`user_id`, `role_id`, `purok_id`, `first_name`, `middle_name`, `last_name`, `username`, `email`, `phone`, `address`, `password_hash`, `profile_photo`, `is_active`, `email_verified`, `is_self_registered`, `last_login_at`, `created_at`, `updated_at`) VALUES
-(1, 5, NULL, 'Jaylord', NULL, 'Laslas', 'jaylord', 'jaylord@gmail.com', NULL, 'Cadulawan', '$2y$10$gLJJikP7rJRdZcjs35o9dO.AXNnxCoh2k.X524wlyHgXLaqMrN7wi', NULL, 1, 1, 0, '2026-12-13 20:11:10', '2026-12-12 20:31:27', '2026-12-13 20:11:10'),
+(1, 5, NULL, 'Jaylord', NULL, 'Laslas', 'jaylord', 'jaylord@gmail.com', NULL, 'Cadulawan', '$2y$10$gLJJikP7rJRdZcjs35o9dO.AXNnxCoh2k.X524wlyHgXLaqMrN7wi', NULL, 1, 1, 0, '2026-12-14 11:50:23', '2026-12-12 20:31:27', '2026-12-14 11:50:23'),
 (2, 4, NULL, 'David', NULL, 'Unabia', 'unabia', 'unabia@gmail.com', NULL, 'Cadulawan', '$2y$10$jQlfBWWnxOzLZGO7l6G/z.6opuwjz09mfPZ549YitmNT/eNIElexu', NULL, 1, 1, 0, '2026-12-13 20:14:43', '2026-12-12 20:31:28', '2026-12-13 20:14:43'),
 (3, 3, NULL, 'Algaba', NULL, 'Algabas', 'algaba', 'algaba@gmail.com', NULL, 'Cadulawan', '$2y$10$rE8Dt.LDp0SL8aaeCb/KjeYuDtLVSvYygyH9HSe/MfhgCNcIKYuxu', NULL, 1, 1, 0, '2026-12-13 20:14:09', '2026-12-12 20:31:28', '2026-12-13 20:14:09'),
 (4, 2, 1, 'Jelian', NULL, 'Jelians', 'jelian', 'jelian@gmail.com', NULL, 'cadulawan purok 1 aning', '$2y$10$X3hY2ngmsz7a6kdHhwhY0.7sJhLmPNJiANl4OkCFLhvIsTOUNQa42', NULL, 1, 1, 0, '2026-12-13 20:13:19', '2026-12-12 20:31:28', '2026-12-13 20:13:19'),
 (5, 1, 1, 'Cabillo', NULL, 'Cabillos', 'cabillo', 'cabillo@gmail.com', NULL, 'cadulawan purok 1 aning', '$2y$10$YZpxgyeVecqh8WnDC8MNFuN2B/1LR.h/tY4qosV4BXjzuV1mApQRi', NULL, 1, 1, 0, NULL, '2026-12-12 20:31:28', '2026-12-12 20:32:11'),
 (6, 1, 13, 'denise', NULL, 'cana', 'denise', 'denise@gmail.com', '09267630945', 'Purok 13, 068', '$2y$10$5aQOcD5ZRbtoXtPX8wXR2uhWbGlM.u6avutBH1ts4yZNDEI17UYCG', NULL, 1, 0, 0, '2026-12-13 20:12:34', '2026-12-12 22:04:06', '2026-12-13 20:12:34'),
-(7, 1, 1, 'jaylordd', NULL, 'jaylords', 'jaylordd', 'jaylordd@gmail.com', '09999999999', 'aning', '$2y$10$NChFiQznilQeHqaJaqp32uOIh5sehGmn5Jgba0B1yhf7pI5EGI1Ga', NULL, 1, 0, 1, '2026-12-13 17:35:05', '2026-12-13 16:20:30', '2026-12-13 17:35:05');
+(7, 1, 1, 'jaylordd', NULL, 'jaylords', 'jaylordd', 'jaylordd@gmail.com', '09999999999', 'aning', '$2y$10$NChFiQznilQeHqaJaqp32uOIh5sehGmn5Jgba0B1yhf7pI5EGI1Ga', NULL, 1, 0, 1, '2026-12-14 12:16:19', '2026-12-13 16:20:30', '2026-12-14 12:16:19');
 
 -- --------------------------------------------------------
 
@@ -676,6 +704,14 @@ ALTER TABLE `status_history`
   ADD KEY `idx_sh_actor` (`changed_by`);
 
 --
+-- Indexes for table `suggestions`
+--
+ALTER TABLE `suggestions`
+  ADD PRIMARY KEY (`suggestion_id`),
+  ADD KEY `idx_sug_user` (`user_id`),
+  ADD KEY `idx_sug_status` (`status`);
+
+--
 -- Indexes for table `system_settings`
 --
 ALTER TABLE `system_settings`
@@ -726,7 +762,7 @@ ALTER TABLE `announcements`
 -- AUTO_INCREMENT for table `audit_logs`
 --
 ALTER TABLE `audit_logs`
-  MODIFY `log_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=103;
+  MODIFY `log_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=109;
 
 --
 -- AUTO_INCREMENT for table `collection_logs`
@@ -781,6 +817,12 @@ ALTER TABLE `schedules`
 --
 ALTER TABLE `status_history`
   MODIFY `history_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `suggestions`
+--
+ALTER TABLE `suggestions`
+  MODIFY `suggestion_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `users`
@@ -869,6 +911,12 @@ ALTER TABLE `schedules`
 --
 ALTER TABLE `status_history`
   ADD CONSTRAINT `fk_sh_actor` FOREIGN KEY (`changed_by`) REFERENCES `users` (`user_id`);
+
+--
+-- Constraints for table `suggestions`
+--
+ALTER TABLE `suggestions`
+  ADD CONSTRAINT `fk_sug_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE SET NULL;
 
 --
 -- Constraints for table `system_settings`

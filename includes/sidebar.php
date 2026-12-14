@@ -43,6 +43,7 @@ $menus = [
         ['schedules', 'schedules.php', '📅', 'Schedules'],
         ['announcements', 'announcements.php', '📢', 'Announcements'],
         ['disposal-locations', 'disposal-locations.php', '📍', 'Disposal Locations'],
+        ['suggestions', 'suggestions.php', '💡', 'Suggestions'], 
         ['audit-logs', 'audit-logs.php', '📜', 'Audit Logs'],
         ['system-settings', 'system-settings.php', '⚙️', 'System Settings'],
         ['profile', 'profile.php', '👤', 'Profile'],
