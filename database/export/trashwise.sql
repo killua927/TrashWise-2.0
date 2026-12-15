@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 14, 2026 at 05:49 AM
+-- Generation Time: Dec 15, 2026 at 04:37 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -179,7 +179,18 @@ INSERT INTO `audit_logs` (`log_id`, `user_id`, `action`, `entity_type`, `entity_
 (105, 1, 'LOGIN', 'user', 1, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-14 11:50:23'),
 (106, 1, 'LOGOUT', 'user', 1, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-14 12:15:50'),
 (107, 7, 'LOGIN', 'user', 7, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-14 12:16:19'),
-(108, 7, 'LOGOUT', 'user', 7, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-14 12:23:59');
+(108, 7, 'LOGOUT', 'user', 7, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-14 12:23:59'),
+(109, NULL, 'REGISTER', 'user', 8, 'Resident registered', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 10:16:40'),
+(110, NULL, 'LOGIN', 'user', 8, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 10:16:49'),
+(111, NULL, 'LOGOUT', 'user', 8, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 10:16:56'),
+(112, 7, 'LOGIN', 'user', 7, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 10:28:48'),
+(113, 7, 'LOGOUT', 'user', 7, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 10:35:15'),
+(114, 2, 'LOGIN', 'user', 2, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 10:35:23'),
+(115, 7, 'LOGIN', 'user', 7, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 10:52:55'),
+(116, 7, 'CREATE_REQUEST', 'request', 2, 'Created request CR-20261215-69501A', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 10:53:34'),
+(117, 7, 'LOGOUT', 'user', 7, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 11:22:15'),
+(118, 6, 'LOGIN', 'user', 6, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 11:22:23'),
+(119, 2, 'LOGIN', 'user', 2, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 11:35:43');
 
 -- --------------------------------------------------------
 
@@ -226,9 +237,20 @@ CREATE TABLE `collection_requests` (
   `preferred_date` date DEFAULT NULL,
   `status` varchar(32) NOT NULL DEFAULT 'submitted',
   `assigned_to` int(10) UNSIGNED DEFAULT NULL,
+  `confirmed_by` int(10) UNSIGNED DEFAULT NULL,
+  `confirmed_at` datetime DEFAULT NULL,
+  `payment_amount` decimal(10,2) DEFAULT NULL,
+  `payment_status` enum('not_available','unpaid','paid') NOT NULL DEFAULT 'not_available',
+  `payment_method` varchar(50) DEFAULT NULL,
+  `transaction_ref` varchar(64) DEFAULT NULL,
+  `paid_at` datetime DEFAULT NULL,
+  `scheduled_date` date DEFAULT NULL,
+  `scheduled_time` varchar(50) DEFAULT NULL,
+  `staff_remarks` text DEFAULT NULL,
   `assigned_at` datetime DEFAULT NULL,
   `rejection_reason` text DEFAULT NULL,
   `completed_at` datetime DEFAULT NULL,
+  `resident_completed_at` datetime DEFAULT NULL,
   `created_at` datetime NOT NULL DEFAULT current_timestamp(),
   `updated_at` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -237,8 +259,9 @@ CREATE TABLE `collection_requests` (
 -- Dumping data for table `collection_requests`
 --
 
-INSERT INTO `collection_requests` (`request_id`, `reference_no`, `requester_id`, `category_id`, `purok_id`, `street`, `landmark`, `map_link`, `description`, `quantity`, `access_notes`, `preferred_date`, `status`, `assigned_to`, `assigned_at`, `rejection_reason`, `completed_at`, `created_at`, `updated_at`) VALUES
-(1, 'CR-20261213-AF41A3', 6, 7, 3, 'cadulawan Centro', 'basketabll court', 'https://www.google.com/maps/@10.2512619,123.7905593,64a,75y,3.19h,85.13t/data=!3m7!1e1!3m5!1sBmeNONvokM0AMc98QkfKxw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D4.8668846415367%26panoid%3DBmeNONvokM0AMc98QkfKxw%26yaw%3D3.1932344689435013!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D', 'Collection', '3 bag', 's', '2026-12-13', 'submitted', NULL, NULL, NULL, NULL, '2026-12-13 14:13:20', '2026-12-13 14:13:20');
+INSERT INTO `collection_requests` (`request_id`, `reference_no`, `requester_id`, `category_id`, `purok_id`, `street`, `landmark`, `map_link`, `description`, `quantity`, `access_notes`, `preferred_date`, `status`, `assigned_to`, `confirmed_by`, `confirmed_at`, `payment_amount`, `payment_status`, `payment_method`, `transaction_ref`, `paid_at`, `scheduled_date`, `scheduled_time`, `staff_remarks`, `assigned_at`, `rejection_reason`, `completed_at`, `resident_completed_at`, `created_at`, `updated_at`) VALUES
+(1, 'CR-20261213-AF41A3', 6, 7, 3, 'cadulawan Centro', 'basketabll court', 'https://www.google.com/maps/@10.2512619,123.7905593,64a,75y,3.19h,85.13t/data=!3m7!1e1!3m5!1sBmeNONvokM0AMc98QkfKxw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D4.8668846415367%26panoid%3DBmeNONvokM0AMc98QkfKxw%26yaw%3D3.1932344689435013!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D', 'Collection', '3 bag', 's', '2026-12-13', 'completed', NULL, 2, '2026-12-15 11:22:04', 500.00, 'paid', NULL, NULL, NULL, '2026-12-15', '12:00 am', 'comin soon', NULL, NULL, NULL, '2026-12-15 11:31:31', '2026-12-13 14:13:20', '2026-12-15 11:31:31'),
+(2, 'CR-20261215-69501A', 7, 7, 1, 's', 's', 'https://www.google.com/maps/@10.2512619,123.7905593,64a,75y,3.19h,85.13t/data=!3m7!1e1!3m5!1sBmeNONvokM0AMc98QkfKxw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D4.8668846415367%26panoid%3DBmeNONvokM0AMc98QkfKxw%26yaw%3D3.1932344689435013!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D', 'pakuha ani basura salamat', '3 bag', 'cs', '2026-12-15', 'completed', NULL, 2, '2026-12-15 10:57:20', 150.00, 'paid', NULL, NULL, NULL, '2026-12-15', '12:00 am', 'Please check and monitor your trash', NULL, NULL, NULL, '2026-12-15 11:21:11', '2026-12-15 10:53:34', '2026-12-15 11:21:11');
 
 -- --------------------------------------------------------
 
@@ -298,7 +321,37 @@ INSERT INTO `notifications` (`notification_id`, `user_id`, `title`, `message`, `
 (9, 2, 'Verified Report Ready', 'Report WR-20261213-B88575 has been verified by the Purok Officer and is ready for assignment.', 'verification', '/pages/staff/manage-reports.php', 1, '2026-12-13 16:47:20'),
 (10, 7, 'Report Update', 'Your report WR-20261213-B88575 has been reviewed by staff. New status: In Progress | Note: on going jiust wait. thank you', 'status_change', '/pages/resident/report-details.php?id=2', 0, '2026-12-13 17:32:33'),
 (11, 4, 'Verified Report Update', 'The report you verified (WR-20261213-B88575) has been updated by staff. New status: In Progress', 'status_change', '/pages/purok-officer/report-details.php?id=2', 1, '2026-12-13 17:32:33'),
-(12, 2, 'Collection Completed', 'Collection completed successfully for Purok 1. The assigned Purok Officer has confirmed that today\'s scheduled collection has been completed.', 'system', '/pages/staff/collection-monitor.php', 1, '2026-12-13 18:12:35');
+(12, 2, 'Collection Completed', 'Collection completed successfully for Purok 1. The assigned Purok Officer has confirmed that today\'s scheduled collection has been completed.', 'system', '/pages/staff/collection-monitor.php', 1, '2026-12-13 18:12:35'),
+(14, 7, 'Request Received', 'Your collection request CR-20261215-69501A has been received.', 'submission', '/pages/resident/my-requests.php', 0, '2026-12-15 10:53:34'),
+(15, 2, 'New Collection Request', 'New collection request CR-20261215-69501A awaiting review.', 'submission', '/pages/staff/manage-requests.php', 1, '2026-12-15 10:53:34'),
+(16, 2, 'Payment Received (GCash Simulation)', 'Resident  paid ₱150.00 for CR-20261215-69501A. Ref: GCASH-SIM-A9A61D9D', 'status_change', '/pages/staff/manage-requests.php', 1, '2026-12-15 11:19:41'),
+(17, 2, 'Payment Received (GCash Simulation)', 'Resident  paid ₱500.00 for CR-20261213-AF41A3. Ref: GCASH-SIM-991BBFBB', 'status_change', '/pages/staff/manage-requests.php', 1, '2026-12-15 11:22:34');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `payment_transactions`
+--
+
+CREATE TABLE `payment_transactions` (
+  `transaction_id` int(10) UNSIGNED NOT NULL,
+  `request_id` int(10) UNSIGNED NOT NULL,
+  `user_id` int(10) UNSIGNED NOT NULL,
+  `transaction_ref` varchar(64) NOT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `payment_method` varchar(50) NOT NULL DEFAULT 'GCash (Simulation)',
+  `status` enum('pending','paid','failed') NOT NULL DEFAULT 'paid',
+  `is_simulated` tinyint(1) NOT NULL DEFAULT 1,
+  `paid_at` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `payment_transactions`
+--
+
+INSERT INTO `payment_transactions` (`transaction_id`, `request_id`, `user_id`, `transaction_ref`, `amount`, `payment_method`, `status`, `is_simulated`, `paid_at`) VALUES
+(1, 2, 7, 'GCASH-SIM-A9A61D9D', 150.00, 'GCash (Simulation)', 'paid', 1, '2026-12-15 11:19:41'),
+(2, 1, 6, 'GCASH-SIM-991BBFBB', 500.00, 'GCash (Simulation)', 'paid', 1, '2026-12-15 11:22:34');
 
 -- --------------------------------------------------------
 
@@ -450,7 +503,12 @@ INSERT INTO `status_history` (`history_id`, `entity_type`, `entity_id`, `old_sta
 (2, 'request', 1, NULL, 'submitted', 6, 'Request submitted', '2026-12-13 14:13:20'),
 (3, 'report', 2, NULL, 'submitted', 7, 'Report submitted', '2026-12-13 16:21:27'),
 (4, 'report', 2, 'submitted', 'verified', 4, NULL, '2026-12-13 16:47:20'),
-(5, 'report', 2, 'verified', 'in_progress', 2, 'on going jiust wait. thank you', '2026-12-13 17:32:33');
+(5, 'report', 2, 'verified', 'in_progress', 2, 'on going jiust wait. thank you', '2026-12-13 17:32:33'),
+(6, 'request', 2, NULL, 'submitted', 7, 'Request submitted', '2026-12-15 10:53:34'),
+(7, 'request', 2, 'confirmed', 'ready_for_collection', 7, 'Paid via GCash Simulation (Ref: GCASH-SIM-A9A61D9D)', '2026-12-15 11:19:41'),
+(8, 'request', 2, 'collected', 'completed', 7, 'Resident confirmed collection completion.', '2026-12-15 11:21:11'),
+(9, 'request', 1, 'confirmed', 'ready_for_collection', 6, 'Paid via GCash Simulation (Ref: GCASH-SIM-991BBFBB)', '2026-12-15 11:22:34'),
+(10, 'request', 1, 'collected', 'completed', 6, 'Resident confirmed collection completion.', '2026-12-15 11:31:31');
 
 -- --------------------------------------------------------
 
@@ -530,12 +588,12 @@ CREATE TABLE `users` (
 
 INSERT INTO `users` (`user_id`, `role_id`, `purok_id`, `first_name`, `middle_name`, `last_name`, `username`, `email`, `phone`, `address`, `password_hash`, `profile_photo`, `is_active`, `email_verified`, `is_self_registered`, `last_login_at`, `created_at`, `updated_at`) VALUES
 (1, 5, NULL, 'Jaylord', NULL, 'Laslas', 'jaylord', 'jaylord@gmail.com', NULL, 'Cadulawan', '$2y$10$gLJJikP7rJRdZcjs35o9dO.AXNnxCoh2k.X524wlyHgXLaqMrN7wi', NULL, 1, 1, 0, '2026-12-14 11:50:23', '2026-12-12 20:31:27', '2026-12-14 11:50:23'),
-(2, 4, NULL, 'David', NULL, 'Unabia', 'unabia', 'unabia@gmail.com', NULL, 'Cadulawan', '$2y$10$jQlfBWWnxOzLZGO7l6G/z.6opuwjz09mfPZ549YitmNT/eNIElexu', NULL, 1, 1, 0, '2026-12-13 20:14:43', '2026-12-12 20:31:28', '2026-12-13 20:14:43'),
+(2, 4, NULL, 'David', NULL, 'Unabia', 'unabia', 'unabia@gmail.com', NULL, 'Cadulawan', '$2y$10$jQlfBWWnxOzLZGO7l6G/z.6opuwjz09mfPZ549YitmNT/eNIElexu', NULL, 1, 1, 0, '2026-12-15 11:35:43', '2026-12-12 20:31:28', '2026-12-15 11:35:43'),
 (3, 3, NULL, 'Algaba', NULL, 'Algabas', 'algaba', 'algaba@gmail.com', NULL, 'Cadulawan', '$2y$10$rE8Dt.LDp0SL8aaeCb/KjeYuDtLVSvYygyH9HSe/MfhgCNcIKYuxu', NULL, 1, 1, 0, '2026-12-13 20:14:09', '2026-12-12 20:31:28', '2026-12-13 20:14:09'),
 (4, 2, 1, 'Jelian', NULL, 'Jelians', 'jelian', 'jelian@gmail.com', NULL, 'cadulawan purok 1 aning', '$2y$10$X3hY2ngmsz7a6kdHhwhY0.7sJhLmPNJiANl4OkCFLhvIsTOUNQa42', NULL, 1, 1, 0, '2026-12-13 20:13:19', '2026-12-12 20:31:28', '2026-12-13 20:13:19'),
 (5, 1, 1, 'Cabillo', NULL, 'Cabillos', 'cabillo', 'cabillo@gmail.com', NULL, 'cadulawan purok 1 aning', '$2y$10$YZpxgyeVecqh8WnDC8MNFuN2B/1LR.h/tY4qosV4BXjzuV1mApQRi', NULL, 1, 1, 0, NULL, '2026-12-12 20:31:28', '2026-12-12 20:32:11'),
-(6, 1, 13, 'denise', NULL, 'cana', 'denise', 'denise@gmail.com', '09267630945', 'Purok 13, 068', '$2y$10$5aQOcD5ZRbtoXtPX8wXR2uhWbGlM.u6avutBH1ts4yZNDEI17UYCG', NULL, 1, 0, 0, '2026-12-13 20:12:34', '2026-12-12 22:04:06', '2026-12-13 20:12:34'),
-(7, 1, 1, 'jaylordd', NULL, 'jaylords', 'jaylordd', 'jaylordd@gmail.com', '09999999999', 'aning', '$2y$10$NChFiQznilQeHqaJaqp32uOIh5sehGmn5Jgba0B1yhf7pI5EGI1Ga', NULL, 1, 0, 1, '2026-12-14 12:16:19', '2026-12-13 16:20:30', '2026-12-14 12:16:19');
+(6, 1, 13, 'denise', NULL, 'cana', 'denise', 'denise@gmail.com', '09267630945', 'Purok 13, 068', '$2y$10$5aQOcD5ZRbtoXtPX8wXR2uhWbGlM.u6avutBH1ts4yZNDEI17UYCG', NULL, 1, 0, 0, '2026-12-15 11:22:23', '2026-12-12 22:04:06', '2026-12-15 11:22:23'),
+(7, 1, 1, 'jaylordd', NULL, 'jaylords', 'jaylordd', 'jaylordd@gmail.com', '09999999999', 'aning', '$2y$10$NChFiQznilQeHqaJaqp32uOIh5sehGmn5Jgba0B1yhf7pI5EGI1Ga', NULL, 1, 0, 1, '2026-12-15 10:52:55', '2026-12-13 16:20:30', '2026-12-15 10:52:55');
 
 -- --------------------------------------------------------
 
@@ -660,6 +718,15 @@ ALTER TABLE `notifications`
   ADD KEY `idx_notif_user` (`user_id`,`is_read`);
 
 --
+-- Indexes for table `payment_transactions`
+--
+ALTER TABLE `payment_transactions`
+  ADD PRIMARY KEY (`transaction_id`),
+  ADD UNIQUE KEY `uq_txn_ref` (`transaction_ref`),
+  ADD UNIQUE KEY `uq_request_paid` (`request_id`),
+  ADD KEY `idx_pay_user` (`user_id`);
+
+--
 -- Indexes for table `puroks`
 --
 ALTER TABLE `puroks`
@@ -762,7 +829,7 @@ ALTER TABLE `announcements`
 -- AUTO_INCREMENT for table `audit_logs`
 --
 ALTER TABLE `audit_logs`
-  MODIFY `log_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=109;
+  MODIFY `log_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=120;
 
 --
 -- AUTO_INCREMENT for table `collection_logs`
@@ -774,7 +841,7 @@ ALTER TABLE `collection_logs`
 -- AUTO_INCREMENT for table `collection_requests`
 --
 ALTER TABLE `collection_requests`
-  MODIFY `request_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `request_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `disposal_locations`
@@ -786,7 +853,13 @@ ALTER TABLE `disposal_locations`
 -- AUTO_INCREMENT for table `notifications`
 --
 ALTER TABLE `notifications`
-  MODIFY `notification_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+  MODIFY `notification_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+
+--
+-- AUTO_INCREMENT for table `payment_transactions`
+--
+ALTER TABLE `payment_transactions`
+  MODIFY `transaction_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `report_attachments`
@@ -816,7 +889,7 @@ ALTER TABLE `schedules`
 -- AUTO_INCREMENT for table `status_history`
 --
 ALTER TABLE `status_history`
-  MODIFY `history_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `history_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `suggestions`
@@ -828,7 +901,7 @@ ALTER TABLE `suggestions`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `user_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `waste_categories`
@@ -886,6 +959,13 @@ ALTER TABLE `disposal_locations`
 --
 ALTER TABLE `notifications`
   ADD CONSTRAINT `fk_notif_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `payment_transactions`
+--
+ALTER TABLE `payment_transactions`
+  ADD CONSTRAINT `fk_pay_request` FOREIGN KEY (`request_id`) REFERENCES `collection_requests` (`request_id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_pay_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`);
 
 --
 -- Constraints for table `report_attachments`
