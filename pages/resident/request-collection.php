@@ -14,18 +14,18 @@ $error = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verifyCsrf();
-    $catId   = (int)($_POST['category_id'] ?? 0);
-    $purokId = (int)($_POST['purok_id'] ?? 0);
-    $desc    = trim($_POST['description'] ?? '');
-    $qty     = trim($_POST['quantity'] ?? '');
-    $access  = trim($_POST['access_notes'] ?? '');
-    $prefDate = $_POST['preferred_date'] ?: null;
-    $street  = trim($_POST['street'] ?? '');
-    $landmark= trim($_POST['landmark'] ?? '');
-    $mapLink = trim($_POST['map_link'] ?? '');
+    $catId    = (int)($_POST['category_id'] ?? 0);
+    $purokId  = (int)($_POST['purok_id'] ?? 0);
+    $desc     = trim($_POST['description'] ?? '');
+    $qty      = trim($_POST['quantity'] ?? '');
+    $access   = trim($_POST['access_notes'] ?? '');
+    $prefDate = !empty($_POST['preferred_date']) ? $_POST['preferred_date'] : null;
+    $street   = trim($_POST['street'] ?? '');
+    $landmark = trim($_POST['landmark'] ?? '');
+    $mapLink  = trim($_POST['map_link'] ?? '');
 
     if ($catId <= 0 || $purokId <= 0 || mb_strlen($desc) < 10) {
-        $error = 'Please fill in all required fields properly.';
+        $error = 'Please fill in all required fields properly (description must be at least 10 characters).';
     } elseif ($mapLink !== '' && !filter_var($mapLink, FILTER_VALIDATE_URL)) {
         $error = 'Please enter a valid Google Maps URL.';
     } else {
@@ -33,9 +33,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo = db();
         $pdo->beginTransaction();
         try {
+            // Ensure unique reference
+            $checkRef = $pdo->prepare('SELECT request_id FROM collection_requests WHERE reference_no = ?');
+            $checkRef->execute([$ref]);
+            if ($checkRef->fetch()) {
+                $ref = generateReference('CR') . strtoupper(bin2hex(random_bytes(1)));
+            }
+
             $stmt = $pdo->prepare('
-                INSERT INTO collection_requests (reference_no, requester_id, category_id, purok_id, street, landmark, map_link, description, quantity, access_notes, preferred_date, status)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "submitted")
+                INSERT INTO collection_requests 
+                (reference_no, requester_id, category_id, purok_id, street, landmark, map_link, description, quantity, access_notes, preferred_date, status, payment_status)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "submitted", "not_available")
             ');
             $stmt->execute([
                 $ref, currentUserId(), $catId, $purokId,
@@ -44,7 +52,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
             $requestId = (int)$pdo->lastInsertId();
 
-            if (!empty($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_OK) {
+            // Handle multiple or single photo uploads safely
+            if (!empty($_FILES['photo']) && is_array($_FILES['photo']['name'])) {
+                for ($i = 0; $i < count($_FILES['photo']['name']); $i++) {
+                    if ($_FILES['photo']['error'][$i] === UPLOAD_ERR_OK) {
+                        $file = [
+                            'name'     => $_FILES['photo']['name'][$i],
+                            'type'     => $_FILES['photo']['type'][$i],
+                            'tmp_name' => $_FILES['photo']['tmp_name'][$i],
+                            'error'    => $_FILES['photo']['error'][$i],
+                            'size'     => $_FILES['photo']['size'][$i],
+                        ];
+                        $path = saveUploadedImage($file, 'report-evidence');
+                        if ($path) {
+                            $pdo->prepare('INSERT INTO request_attachments (request_id, file_path, file_type, file_size) VALUES (?,?,?,?)')
+                                ->execute([$requestId, $path, $file['type'], $file['size']]);
+                        }
+                    }
+                }
+            } elseif (!empty($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_OK) {
                 $path = saveUploadedImage($_FILES['photo'], 'report-evidence');
                 if ($path) {
                     $pdo->prepare('INSERT INTO request_attachments (request_id, file_path, file_type, file_size) VALUES (?,?,?,?)')
@@ -62,12 +88,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             $pdo->commit();
-            flash('success', "Collection request submitted. Ref: $ref");
+            flash('success', "Collection request submitted! Reference: $ref");
             redirect('/pages/resident/my-requests.php');
         } catch (Throwable $e) {
             $pdo->rollBack();
-            error_log($e->getMessage());
-            $error = 'Something went wrong. Please try again.';
+            error_log('Request submission error: ' . $e->getMessage());
+            $error = 'Something went wrong while saving your request. Please try again.';
         }
     }
 }
@@ -78,21 +104,18 @@ $extraJs  = [asset('js/resident/request-collection.js')];
 include __DIR__ . '/../../includes/header.php';
 ?>
 <div class="page-head">
-    <!-- Back Button Added Here -->
     <div>
         <a href="<?= url('pages/resident/my-requests.php') ?>" class="back-link">← Back to My Requests</a>
         <h1>Request a Collection</h1>
-        <p>Request barangay-approved collection services for bulky or special waste.</p>
+        <p>Submit a new collection request for bulky, hazardous, or special waste.</p>
     </div>
 </div>
 
 <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
-<?php if ($s = flash('success')): ?><div class="alert alert-success"><?= e($s) ?></div><?php endif; ?>
 
 <form method="post" enctype="multipart/form-data" class="form-card" novalidate>
     <?= csrfField() ?>
     
-    <!-- Service Details -->
     <h3 class="form-section-title">Service Details</h3>
     <div class="form-row">
         <div class="form-group">
@@ -116,7 +139,6 @@ include __DIR__ . '/../../includes/header.php';
         <textarea name="description" rows="3" required placeholder="Describe the waste to be collected (e.g., 2 sacks of plastic bottles, old sofa)"><?= e($_POST['description'] ?? '') ?></textarea>
     </div>
 
-    <!-- Location Details -->
     <h3 class="form-section-title">Location Details</h3>
     <div class="form-row">
         <div class="form-group">
@@ -140,7 +162,6 @@ include __DIR__ . '/../../includes/header.php';
         <input type="text" name="landmark" value="<?= e($_POST['landmark'] ?? '') ?>" placeholder="e.g. Near the blue gate">
     </div>
 
-    <!-- Google Maps Integration -->
     <div class="form-group map-group">
         <label>Exact Location (Google Maps Link)</label>
         <div class="input-with-icon">
@@ -148,7 +169,6 @@ include __DIR__ . '/../../includes/header.php';
             <button type="button" class="btn-icon view-map-btn" id="viewMapBtn" style="display:none;" title="View on Google Maps">📍</button>
         </div>
         <small class="form-help">Paste a Google Maps link to help our team find your exact location. <a href="#" id="showMapHelp">How do I get this?</a></small>
-        
         <div class="help-box" id="mapHelpBox" style="display:none;">
             <h4>How to get a Google Maps link:</h4>
             <ol>
@@ -161,7 +181,6 @@ include __DIR__ . '/../../includes/header.php';
         </div>
     </div>
 
-    <!-- Additional Details -->
     <h3 class="form-section-title">Additional Details</h3>
     <div class="form-row">
         <div class="form-group">
@@ -186,7 +205,6 @@ include __DIR__ . '/../../includes/header.php';
     </div>
 
     <div class="form-actions">
-        <!-- Cancel Button Added Here -->
         <a href="<?= url('pages/resident/my-requests.php') ?>" class="btn-outline btn-lg">Cancel</a>
         <button type="submit" class="btn-primary btn-lg">Submit Request</button>
     </div>

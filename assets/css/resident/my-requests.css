@@ -522,3 +522,151 @@
       transform: scale(1);
    }
 }
+
+/* =========================================
+   SCOPED: EDIT COLLECTION REQUEST MODAL ONLY
+   ========================================= */
+/* All rules below are strictly scoped to #editRequestModal so they never
+   affect the GCash modal or any other existing component. */
+
+#editRequestModal .modal-content {
+   background: #fff;
+   width: 100%;
+   max-width: 560px;
+   border-radius: 16px;
+   overflow: hidden;
+   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+   animation: editModalPop 0.25s ease;
+   max-height: 90vh;
+   display: flex;
+   flex-direction: column;
+}
+
+#editRequestModal .modal-header {
+   background: var(--green-900);
+   color: #fff;
+   padding: 1.25rem 1.5rem;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+}
+
+#editRequestModal .modal-header h2 {
+   margin: 0;
+   font-size: 1.2rem;
+   font-weight: 700;
+   color: #fff;
+}
+
+#editRequestModal .close-btn {
+   background: rgba(255, 255, 255, 0.15);
+   border: none;
+   color: #fff;
+   width: 32px;
+   height: 32px;
+   border-radius: 50%;
+   font-size: 1rem;
+   cursor: pointer;
+   display: grid;
+   place-items: center;
+   transition: background 0.2s;
+}
+
+#editRequestModal .close-btn:hover {
+   background: rgba(255, 255, 255, 0.3);
+}
+
+#editRequestModal .modal-body {
+   padding: 1.75rem;
+   overflow-y: auto;
+}
+
+#editRequestModal .form-group {
+   margin-bottom: 1.25rem;
+}
+
+#editRequestModal .form-group label {
+   display: block;
+   font-weight: 600;
+   font-size: 0.85rem;
+   color: var(--gray-700);
+   margin-bottom: 0.4rem;
+}
+
+#editRequestModal .form-group input,
+#editRequestModal .form-group textarea {
+   width: 100%;
+   padding: 0.75rem 0.9rem;
+   border: 1px solid var(--gray-300);
+   border-radius: 8px;
+   font-size: 0.95rem;
+   font-family: inherit;
+   background: var(--gray-50);
+   transition: all 0.2s;
+   color: var(--gray-900);
+}
+
+#editRequestModal .form-group input:focus,
+#editRequestModal .form-group textarea:focus {
+   outline: none;
+   background: #fff;
+   border-color: var(--green-600);
+   box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+}
+
+#editRequestModal .form-group textarea {
+   resize: vertical;
+   min-height: 90px;
+}
+
+#editRequestModal .form-row {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 1rem;
+}
+
+#editRequestModal .modal-actions {
+   display: flex;
+   justify-content: flex-end;
+   gap: 0.75rem;
+   margin-top: 1.5rem;
+   padding-top: 1rem;
+   border-top: 1px solid var(--gray-100);
+}
+
+#editRequestModal .modal-actions button {
+   padding: 0.65rem 1.25rem;
+   font-size: 0.9rem;
+   border-radius: 8px;
+}
+
+@keyframes editModalPop {
+   from {
+      opacity: 0;
+      transform: scale(0.95) translateY(10px);
+   }
+
+   to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+   }
+}
+
+@media (max-width: 600px) {
+   #editRequestModal .form-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+   }
+
+   #editRequestModal .modal-body {
+      padding: 1.25rem;
+   }
+
+   #editRequestModal .modal-actions {
+      flex-direction: column-reverse;
+   }
+
+   #editRequestModal .modal-actions button {
+      width: 100%;
+   }
+}

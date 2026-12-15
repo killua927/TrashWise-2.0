@@ -20,9 +20,10 @@ $uid = currentUserId();
 $pdo = db();
 
 $stmt = $pdo->prepare('
-    SELECT rq.*, c.name AS service_name 
+    SELECT rq.*, c.name AS service_name, CONCAT(u.first_name, " ", u.last_name) AS requester_name
     FROM collection_requests rq
     JOIN waste_categories c ON c.category_id = rq.category_id
+    JOIN users u ON u.user_id = rq.requester_id
     WHERE rq.request_id = ? AND rq.requester_id = ?
 ');
 $stmt->execute([$requestId, $uid]);
@@ -51,7 +52,6 @@ try {
 
     recordStatusChange('request', $requestId, 'confirmed', 'ready_for_collection', $uid, "Paid via GCash Simulation (Ref: $txnRef)");
 
-    // Notify Staff
     $staffUsers = $pdo->query('SELECT u.user_id FROM users u JOIN roles r ON r.role_id=u.role_id WHERE r.role_key="staff" AND u.is_active=1')->fetchAll();
     foreach ($staffUsers as $su) {
         notifyUser((int)$su['user_id'], 'Payment Received (GCash Simulation)', 

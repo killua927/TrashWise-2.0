@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 15, 2026 at 04:37 AM
+-- Generation Time: Dec 15, 2026 at 05:29 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -190,7 +190,17 @@ INSERT INTO `audit_logs` (`log_id`, `user_id`, `action`, `entity_type`, `entity_
 (116, 7, 'CREATE_REQUEST', 'request', 2, 'Created request CR-20261215-69501A', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 10:53:34'),
 (117, 7, 'LOGOUT', 'user', 7, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 11:22:15'),
 (118, 6, 'LOGIN', 'user', 6, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 11:22:23'),
-(119, 2, 'LOGIN', 'user', 2, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 11:35:43');
+(119, 2, 'LOGIN', 'user', 2, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 11:35:43'),
+(120, 6, 'LOGIN', 'user', 6, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 11:40:43'),
+(121, 6, 'CREATE_REQUEST', 'request', 3, 'Created request CR-20261215-ADBBB4', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 11:41:15'),
+(122, 6, 'CREATE_REQUEST', 'request', 4, 'Created request CR-20261215-D66C9C', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 12:05:00'),
+(123, 6, 'CREATE_REQUEST', 'request', 5, 'Created request CR-20261215-EED4D6', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 12:13:32'),
+(124, 6, 'CREATE_REQUEST', 'request', 6, 'Created request CR-20261215-8FF23E', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 12:15:56'),
+(125, 6, 'CREATE_REQUEST', 'request', 7, 'Created request CR-20261215-F24E35', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 12:22:26'),
+(126, 2, 'LOGOUT', 'user', 2, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 12:27:19'),
+(127, 4, 'LOGIN', 'user', 4, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 12:27:25'),
+(128, 4, 'LOGOUT', 'user', 4, 'Logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 12:27:55'),
+(129, 3, 'LOGIN', 'user', 3, 'Successful login', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0', '2026-12-15 12:28:01');
 
 -- --------------------------------------------------------
 
@@ -261,7 +271,11 @@ CREATE TABLE `collection_requests` (
 
 INSERT INTO `collection_requests` (`request_id`, `reference_no`, `requester_id`, `category_id`, `purok_id`, `street`, `landmark`, `map_link`, `description`, `quantity`, `access_notes`, `preferred_date`, `status`, `assigned_to`, `confirmed_by`, `confirmed_at`, `payment_amount`, `payment_status`, `payment_method`, `transaction_ref`, `paid_at`, `scheduled_date`, `scheduled_time`, `staff_remarks`, `assigned_at`, `rejection_reason`, `completed_at`, `resident_completed_at`, `created_at`, `updated_at`) VALUES
 (1, 'CR-20261213-AF41A3', 6, 7, 3, 'cadulawan Centro', 'basketabll court', 'https://www.google.com/maps/@10.2512619,123.7905593,64a,75y,3.19h,85.13t/data=!3m7!1e1!3m5!1sBmeNONvokM0AMc98QkfKxw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D4.8668846415367%26panoid%3DBmeNONvokM0AMc98QkfKxw%26yaw%3D3.1932344689435013!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D', 'Collection', '3 bag', 's', '2026-12-13', 'completed', NULL, 2, '2026-12-15 11:22:04', 500.00, 'paid', NULL, NULL, NULL, '2026-12-15', '12:00 am', 'comin soon', NULL, NULL, NULL, '2026-12-15 11:31:31', '2026-12-13 14:13:20', '2026-12-15 11:31:31'),
-(2, 'CR-20261215-69501A', 7, 7, 1, 's', 's', 'https://www.google.com/maps/@10.2512619,123.7905593,64a,75y,3.19h,85.13t/data=!3m7!1e1!3m5!1sBmeNONvokM0AMc98QkfKxw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D4.8668846415367%26panoid%3DBmeNONvokM0AMc98QkfKxw%26yaw%3D3.1932344689435013!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D', 'pakuha ani basura salamat', '3 bag', 'cs', '2026-12-15', 'completed', NULL, 2, '2026-12-15 10:57:20', 150.00, 'paid', NULL, NULL, NULL, '2026-12-15', '12:00 am', 'Please check and monitor your trash', NULL, NULL, NULL, '2026-12-15 11:21:11', '2026-12-15 10:53:34', '2026-12-15 11:21:11');
+(2, 'CR-20261215-69501A', 7, 7, 1, 's', 's', 'https://www.google.com/maps/@10.2512619,123.7905593,64a,75y,3.19h,85.13t/data=!3m7!1e1!3m5!1sBmeNONvokM0AMc98QkfKxw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D4.8668846415367%26panoid%3DBmeNONvokM0AMc98QkfKxw%26yaw%3D3.1932344689435013!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D', 'pakuha ani basura salamat', '3 bag', 'cs', '2026-12-15', 'completed', NULL, 2, '2026-12-15 10:57:20', 150.00, 'paid', NULL, NULL, NULL, '2026-12-15', '12:00 am', 'Please check and monitor your trash', NULL, NULL, NULL, '2026-12-15 11:21:11', '2026-12-15 10:53:34', '2026-12-15 11:21:11'),
+(3, 'CR-20261215-ADBBB4', 6, 7, 1, 'cadulawan Centro', 'basketabll court', 'https://www.google.com/maps/@10.2512619,123.7905593,64a,75y,3.19h,85.13t/data=!3m7!1e1!3m5!1sBmeNONvokM0AMc98QkfKxw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D4.8668846415367%26panoid%3DBmeNONvokM0AMc98QkfKxw%26yaw%3D3.1932344689435013!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D', 'pa collect daghan basura salamat', '3 bag', 'cs', '2026-12-15', 'completed', NULL, 2, '2026-12-15 11:50:30', 1000.00, 'paid', NULL, NULL, NULL, '2026-12-15', '12\"00', '', NULL, NULL, NULL, '2026-12-15 12:03:54', '2026-12-15 11:41:15', '2026-12-15 12:03:54'),
+(4, 'CR-20261215-D66C9C', 6, 7, 1, 'cadulawan Centrod', 'basketabll court', 'https://www.google.com/maps/@10.2700543,123.7749481,298a,75y,101.71h,66.76t/data=!3m7!1e1!3m5!1sDTKXtmjRRFHtcePbaZVFgA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D23.237223191603036%26panoid%3DDTKXtmjRRFHtcePbaZVFgA%26yaw%3D101.70635285835755!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D', 'ayay', '1', 'ds', '2026-12-15', 'completed', NULL, 2, '2026-12-15 12:09:14', 300.00, 'paid', NULL, NULL, NULL, '2026-12-15', '12:00 am', '', NULL, NULL, NULL, '2026-12-15 12:09:44', '2026-12-15 12:05:00', '2026-12-15 12:09:44'),
+(6, 'CR-20261215-8FF23E', 6, 7, 14, 'cadulawan Centro', 'basketabll court', 'https://www.google.com/maps/@10.2512619,123.7905593,64a,75y,3.19h,85.13t/data=!3m7!1e1!3m5!1sBmeNONvokM0AMc98QkfKxw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D4.8668846415367%26panoid%3DBmeNONvokM0AMc98QkfKxw%26yaw%3D3.1932344689435013!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D', 'testing', '3 bags', 'cs', '2026-12-15', 'submitted', NULL, NULL, NULL, NULL, 'not_available', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2026-12-15 12:15:56', '2026-12-15 12:21:00'),
+(7, 'CR-20261215-F24E35', 6, 8, 1, 'cadulawan Centro', 'basketabll court', 'https://www.google.com/maps/@10.2512619,123.7905593,64a,75y,3.19h,85.13t/data=!3m7!1e1!3m5!1sBmeNONvokM0AMc98QkfKxw!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D4.8668846415367%26panoid%3DBmeNONvokM0AMc98QkfKxw%26yaw%3D3.1932344689435013!7i16384!8i8192?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D', 'asdsadsadsadadsadsadasdasdas', 'sa', 'assa', '2026-12-16', 'completed', NULL, 2, '2026-12-15 12:22:57', 300.00, 'paid', NULL, NULL, NULL, '2026-12-15', '12:00 am', '', NULL, NULL, NULL, '2026-12-15 12:27:05', '2026-12-15 12:22:26', '2026-12-15 12:27:05');
 
 -- --------------------------------------------------------
 
@@ -325,7 +339,20 @@ INSERT INTO `notifications` (`notification_id`, `user_id`, `title`, `message`, `
 (14, 7, 'Request Received', 'Your collection request CR-20261215-69501A has been received.', 'submission', '/pages/resident/my-requests.php', 0, '2026-12-15 10:53:34'),
 (15, 2, 'New Collection Request', 'New collection request CR-20261215-69501A awaiting review.', 'submission', '/pages/staff/manage-requests.php', 1, '2026-12-15 10:53:34'),
 (16, 2, 'Payment Received (GCash Simulation)', 'Resident  paid ₱150.00 for CR-20261215-69501A. Ref: GCASH-SIM-A9A61D9D', 'status_change', '/pages/staff/manage-requests.php', 1, '2026-12-15 11:19:41'),
-(17, 2, 'Payment Received (GCash Simulation)', 'Resident  paid ₱500.00 for CR-20261213-AF41A3. Ref: GCASH-SIM-991BBFBB', 'status_change', '/pages/staff/manage-requests.php', 1, '2026-12-15 11:22:34');
+(17, 2, 'Payment Received (GCash Simulation)', 'Resident  paid ₱500.00 for CR-20261213-AF41A3. Ref: GCASH-SIM-991BBFBB', 'status_change', '/pages/staff/manage-requests.php', 1, '2026-12-15 11:22:34'),
+(18, 6, 'Request Received', 'Your collection request CR-20261215-ADBBB4 has been received.', 'submission', '/pages/resident/my-requests.php', 0, '2026-12-15 11:41:15'),
+(19, 2, 'New Collection Request', 'New collection request CR-20261215-ADBBB4 awaiting review.', 'submission', '/pages/staff/manage-requests.php', 0, '2026-12-15 11:41:15'),
+(20, 2, 'Payment Received (GCash Simulation)', 'Resident  paid ₱1,000.00 for CR-20261215-ADBBB4. Ref: GCASH-SIM-D2DDCBF4', 'status_change', '/pages/staff/manage-requests.php', 0, '2026-12-15 11:52:34'),
+(21, 6, 'Request Received', 'Your collection request CR-20261215-D66C9C has been received.', 'submission', '/pages/resident/my-requests.php', 0, '2026-12-15 12:05:00'),
+(22, 2, 'New Collection Request', 'New collection request CR-20261215-D66C9C awaiting review.', 'submission', '/pages/staff/manage-requests.php', 0, '2026-12-15 12:05:00'),
+(23, 2, 'Payment Received (GCash Simulation)', 'Resident denise cana paid ₱300.00 for CR-20261215-D66C9C. Ref: GCASH-SIM-271817A2', 'status_change', '/pages/staff/manage-requests.php', 0, '2026-12-15 12:09:23'),
+(24, 6, 'Request Received', 'Your collection request CR-20261215-EED4D6 has been received.', 'submission', '/pages/resident/my-requests.php', 0, '2026-12-15 12:13:32'),
+(25, 2, 'New Collection Request', 'New collection request CR-20261215-EED4D6 awaiting review.', 'submission', '/pages/staff/manage-requests.php', 0, '2026-12-15 12:13:32'),
+(26, 6, 'Request Received', 'Your collection request CR-20261215-8FF23E has been received.', 'submission', '/pages/resident/my-requests.php', 0, '2026-12-15 12:15:56'),
+(27, 2, 'New Collection Request', 'New collection request CR-20261215-8FF23E awaiting review.', 'submission', '/pages/staff/manage-requests.php', 0, '2026-12-15 12:15:56'),
+(28, 6, 'Request Received', 'Your collection request CR-20261215-F24E35 has been received.', 'submission', '/pages/resident/my-requests.php', 0, '2026-12-15 12:22:26'),
+(29, 2, 'New Collection Request', 'New collection request CR-20261215-F24E35 awaiting review.', 'submission', '/pages/staff/manage-requests.php', 0, '2026-12-15 12:22:26'),
+(30, 2, 'Payment Received (GCash Simulation)', 'Resident denise cana paid ₱300.00 for CR-20261215-F24E35. Ref: GCASH-SIM-A7CEACA1', 'status_change', '/pages/staff/manage-requests.php', 0, '2026-12-15 12:26:36');
 
 -- --------------------------------------------------------
 
@@ -351,7 +378,10 @@ CREATE TABLE `payment_transactions` (
 
 INSERT INTO `payment_transactions` (`transaction_id`, `request_id`, `user_id`, `transaction_ref`, `amount`, `payment_method`, `status`, `is_simulated`, `paid_at`) VALUES
 (1, 2, 7, 'GCASH-SIM-A9A61D9D', 150.00, 'GCash (Simulation)', 'paid', 1, '2026-12-15 11:19:41'),
-(2, 1, 6, 'GCASH-SIM-991BBFBB', 500.00, 'GCash (Simulation)', 'paid', 1, '2026-12-15 11:22:34');
+(2, 1, 6, 'GCASH-SIM-991BBFBB', 500.00, 'GCash (Simulation)', 'paid', 1, '2026-12-15 11:22:34'),
+(3, 3, 6, 'GCASH-SIM-D2DDCBF4', 1000.00, 'GCash (Simulation)', 'paid', 1, '2026-12-15 11:52:34'),
+(4, 4, 6, 'GCASH-SIM-271817A2', 300.00, 'GCash (Simulation)', 'paid', 1, '2026-12-15 12:09:23'),
+(5, 7, 6, 'GCASH-SIM-A7CEACA1', 300.00, 'GCash (Simulation)', 'paid', 1, '2026-12-15 12:26:36');
 
 -- --------------------------------------------------------
 
@@ -426,6 +456,13 @@ CREATE TABLE `request_attachments` (
   `file_size` int(10) UNSIGNED NOT NULL,
   `uploaded_at` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `request_attachments`
+--
+
+INSERT INTO `request_attachments` (`attachment_id`, `request_id`, `file_path`, `file_type`, `file_size`, `uploaded_at`) VALUES
+(1, 7, 'report-evidence/309355fd82325e85318eb0e5.png', 'image/png', 42260, '2026-12-15 12:22:26');
 
 -- --------------------------------------------------------
 
@@ -508,7 +545,18 @@ INSERT INTO `status_history` (`history_id`, `entity_type`, `entity_id`, `old_sta
 (7, 'request', 2, 'confirmed', 'ready_for_collection', 7, 'Paid via GCash Simulation (Ref: GCASH-SIM-A9A61D9D)', '2026-12-15 11:19:41'),
 (8, 'request', 2, 'collected', 'completed', 7, 'Resident confirmed collection completion.', '2026-12-15 11:21:11'),
 (9, 'request', 1, 'confirmed', 'ready_for_collection', 6, 'Paid via GCash Simulation (Ref: GCASH-SIM-991BBFBB)', '2026-12-15 11:22:34'),
-(10, 'request', 1, 'collected', 'completed', 6, 'Resident confirmed collection completion.', '2026-12-15 11:31:31');
+(10, 'request', 1, 'collected', 'completed', 6, 'Resident confirmed collection completion.', '2026-12-15 11:31:31'),
+(11, 'request', 3, NULL, 'submitted', 6, 'Request submitted', '2026-12-15 11:41:15'),
+(12, 'request', 3, 'confirmed', 'ready_for_collection', 6, 'Paid via GCash Simulation (Ref: GCASH-SIM-D2DDCBF4)', '2026-12-15 11:52:34'),
+(13, 'request', 3, 'collected', 'completed', 6, 'Resident confirmed collection completion.', '2026-12-15 12:03:54'),
+(14, 'request', 4, NULL, 'submitted', 6, 'Request submitted', '2026-12-15 12:05:00'),
+(15, 'request', 4, 'confirmed', 'ready_for_collection', 6, 'Paid via GCash Simulation (Ref: GCASH-SIM-271817A2)', '2026-12-15 12:09:23'),
+(16, 'request', 4, 'collected', 'completed', 6, 'Resident confirmed collection completion.', '2026-12-15 12:09:44'),
+(17, 'request', 5, NULL, 'submitted', 6, 'Request submitted', '2026-12-15 12:13:32'),
+(18, 'request', 6, NULL, 'submitted', 6, 'Request submitted', '2026-12-15 12:15:56'),
+(19, 'request', 7, NULL, 'submitted', 6, 'Request submitted', '2026-12-15 12:22:26'),
+(20, 'request', 7, 'confirmed', 'ready_for_collection', 6, 'Paid via GCash Simulation (Ref: GCASH-SIM-A7CEACA1)', '2026-12-15 12:26:36'),
+(21, 'request', 7, 'collected', 'completed', 6, 'Resident confirmed collection completion.', '2026-12-15 12:27:05');
 
 -- --------------------------------------------------------
 
@@ -589,10 +637,10 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`user_id`, `role_id`, `purok_id`, `first_name`, `middle_name`, `last_name`, `username`, `email`, `phone`, `address`, `password_hash`, `profile_photo`, `is_active`, `email_verified`, `is_self_registered`, `last_login_at`, `created_at`, `updated_at`) VALUES
 (1, 5, NULL, 'Jaylord', NULL, 'Laslas', 'jaylord', 'jaylord@gmail.com', NULL, 'Cadulawan', '$2y$10$gLJJikP7rJRdZcjs35o9dO.AXNnxCoh2k.X524wlyHgXLaqMrN7wi', NULL, 1, 1, 0, '2026-12-14 11:50:23', '2026-12-12 20:31:27', '2026-12-14 11:50:23'),
 (2, 4, NULL, 'David', NULL, 'Unabia', 'unabia', 'unabia@gmail.com', NULL, 'Cadulawan', '$2y$10$jQlfBWWnxOzLZGO7l6G/z.6opuwjz09mfPZ549YitmNT/eNIElexu', NULL, 1, 1, 0, '2026-12-15 11:35:43', '2026-12-12 20:31:28', '2026-12-15 11:35:43'),
-(3, 3, NULL, 'Algaba', NULL, 'Algabas', 'algaba', 'algaba@gmail.com', NULL, 'Cadulawan', '$2y$10$rE8Dt.LDp0SL8aaeCb/KjeYuDtLVSvYygyH9HSe/MfhgCNcIKYuxu', NULL, 1, 1, 0, '2026-12-13 20:14:09', '2026-12-12 20:31:28', '2026-12-13 20:14:09'),
-(4, 2, 1, 'Jelian', NULL, 'Jelians', 'jelian', 'jelian@gmail.com', NULL, 'cadulawan purok 1 aning', '$2y$10$X3hY2ngmsz7a6kdHhwhY0.7sJhLmPNJiANl4OkCFLhvIsTOUNQa42', NULL, 1, 1, 0, '2026-12-13 20:13:19', '2026-12-12 20:31:28', '2026-12-13 20:13:19'),
+(3, 3, NULL, 'Algaba', NULL, 'Algabas', 'algaba', 'algaba@gmail.com', NULL, 'Cadulawan', '$2y$10$rE8Dt.LDp0SL8aaeCb/KjeYuDtLVSvYygyH9HSe/MfhgCNcIKYuxu', NULL, 1, 1, 0, '2026-12-15 12:28:01', '2026-12-12 20:31:28', '2026-12-15 12:28:01'),
+(4, 2, 1, 'Jelian', NULL, 'Jelians', 'jelian', 'jelian@gmail.com', NULL, 'cadulawan purok 1 aning', '$2y$10$X3hY2ngmsz7a6kdHhwhY0.7sJhLmPNJiANl4OkCFLhvIsTOUNQa42', NULL, 1, 1, 0, '2026-12-15 12:27:25', '2026-12-12 20:31:28', '2026-12-15 12:27:25'),
 (5, 1, 1, 'Cabillo', NULL, 'Cabillos', 'cabillo', 'cabillo@gmail.com', NULL, 'cadulawan purok 1 aning', '$2y$10$YZpxgyeVecqh8WnDC8MNFuN2B/1LR.h/tY4qosV4BXjzuV1mApQRi', NULL, 1, 1, 0, NULL, '2026-12-12 20:31:28', '2026-12-12 20:32:11'),
-(6, 1, 13, 'denise', NULL, 'cana', 'denise', 'denise@gmail.com', '09267630945', 'Purok 13, 068', '$2y$10$5aQOcD5ZRbtoXtPX8wXR2uhWbGlM.u6avutBH1ts4yZNDEI17UYCG', NULL, 1, 0, 0, '2026-12-15 11:22:23', '2026-12-12 22:04:06', '2026-12-15 11:22:23'),
+(6, 1, 13, 'denise', NULL, 'cana', 'denise', 'denise@gmail.com', '09267630945', 'Purok 13, 068', '$2y$10$5aQOcD5ZRbtoXtPX8wXR2uhWbGlM.u6avutBH1ts4yZNDEI17UYCG', NULL, 1, 0, 0, '2026-12-15 11:40:43', '2026-12-12 22:04:06', '2026-12-15 11:40:43'),
 (7, 1, 1, 'jaylordd', NULL, 'jaylords', 'jaylordd', 'jaylordd@gmail.com', '09999999999', 'aning', '$2y$10$NChFiQznilQeHqaJaqp32uOIh5sehGmn5Jgba0B1yhf7pI5EGI1Ga', NULL, 1, 0, 1, '2026-12-15 10:52:55', '2026-12-13 16:20:30', '2026-12-15 10:52:55');
 
 -- --------------------------------------------------------
@@ -829,7 +877,7 @@ ALTER TABLE `announcements`
 -- AUTO_INCREMENT for table `audit_logs`
 --
 ALTER TABLE `audit_logs`
-  MODIFY `log_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=120;
+  MODIFY `log_id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=130;
 
 --
 -- AUTO_INCREMENT for table `collection_logs`
@@ -841,7 +889,7 @@ ALTER TABLE `collection_logs`
 -- AUTO_INCREMENT for table `collection_requests`
 --
 ALTER TABLE `collection_requests`
-  MODIFY `request_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `request_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `disposal_locations`
@@ -853,13 +901,13 @@ ALTER TABLE `disposal_locations`
 -- AUTO_INCREMENT for table `notifications`
 --
 ALTER TABLE `notifications`
-  MODIFY `notification_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `notification_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 
 --
 -- AUTO_INCREMENT for table `payment_transactions`
 --
 ALTER TABLE `payment_transactions`
-  MODIFY `transaction_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `transaction_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `report_attachments`
@@ -871,7 +919,7 @@ ALTER TABLE `report_attachments`
 -- AUTO_INCREMENT for table `request_attachments`
 --
 ALTER TABLE `request_attachments`
-  MODIFY `attachment_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `attachment_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `roles`
@@ -889,7 +937,7 @@ ALTER TABLE `schedules`
 -- AUTO_INCREMENT for table `status_history`
 --
 ALTER TABLE `status_history`
-  MODIFY `history_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `history_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `suggestions`

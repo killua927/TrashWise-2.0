@@ -1,22 +1,47 @@
 function openRequestModal(rq) {
-    // Populate info
     document.getElementById('modal_ref').textContent = rq.reference_no;
     document.getElementById('modal_resident').textContent = rq.requester_name;
     document.getElementById('modal_service').textContent = rq.category_name;
     document.getElementById('modal_desc').textContent = rq.description;
     document.getElementById('modal_loc').textContent = (rq.purok_name || '') + ' ' + (rq.street || '');
 
-    // Payment
+    // Map Link
+    const mapWrap = document.getElementById('modal_map_wrap');
+    const mapLink = document.getElementById('modal_map_link');
+    if (rq.map_link) {
+        mapLink.href = rq.map_link;
+        mapWrap.style.display = 'block';
+    } else {
+        mapWrap.style.display = 'none';
+    }
+
+    // Fetch Photo Evidence
+    const gallery = document.getElementById('modal_photos_gallery');
+    gallery.innerHTML = '<span style="color:var(--gray-500); font-size:0.85rem;">Loading photos...</span>';
+    fetch(`/TrashWise-2.0/api/get_request_attachments.php?request_id=${rq.request_id}`)
+        .then(res => res.json())
+        .then(data => {
+            gallery.innerHTML = '';
+            if (data.success && data.files.length > 0) {
+                data.files.forEach(path => {
+                    gallery.innerHTML += `<a href="/TrashWise-2.0/assets/images/${path}" target="_blank"><img src="/TrashWise-2.0/assets/images/${path}" style="width:80px; height:80px; object-fit:cover; border-radius:6px; border:1px solid var(--gray-300);"></a>`;
+                });
+            } else {
+                gallery.innerHTML = '<span style="color:var(--gray-500); font-size:0.85rem;">No photos attached.</span>';
+            }
+        })
+        .catch(() => {
+            gallery.innerHTML = '<span style="color:var(--red-500); font-size:0.85rem;">Failed to load photos.</span>';
+        });
+
     document.getElementById('modal_pay_status').textContent = rq.payment_status.replace('_', ' ');
     document.getElementById('modal_pay_amount').textContent = rq.payment_amount ? '₱' + parseFloat(rq.payment_amount).toFixed(2) : 'Not set';
     document.getElementById('modal_txn_ref').textContent = rq.transaction_ref || 'N/A';
 
-    // Hide all forms initially
     document.getElementById('formConfirm').style.display = 'none';
     document.getElementById('formProgress').style.display = 'none';
     document.getElementById('statusNotice').style.display = 'none';
 
-    // Show appropriate form based on status
     if (rq.status === 'submitted' || rq.status === 'under_review') {
         document.getElementById('formConfirm').style.display = 'block';
         document.getElementById('confirm_id').value = rq.request_id;
@@ -41,7 +66,6 @@ function closeRequestModal() {
     document.getElementById('requestModal').style.display = 'none';
 }
 
-// Close modal on outside click
 document.getElementById('requestModal').addEventListener('click', function(e) {
     if (e.target === this) closeRequestModal();
 });

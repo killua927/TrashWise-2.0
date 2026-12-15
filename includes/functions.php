@@ -66,9 +66,6 @@ function getCategories(string $for = 'report'): array
     return $stmt->fetchAll();
 }
 
-/**
- * Get full user details including their role and purok.
- */
 function getUserById(int $id): ?array
 {
     $stmt = db()->prepare('
@@ -206,11 +203,12 @@ function saveUploadedImage(array $file, string $subdir): ?string
         default      => 'jpg',
     };
 
-    // If subdir is 'reports', save to the new 'report-evidence' folder
     $folder = ($subdir === 'reports') ? 'report-evidence' : $subdir;
     $dir = __DIR__ . '/../assets/images/' . $folder;
-    
-    if (!is_dir($dir)) mkdir($dir, 0755, true);
+
+    if (!is_dir($dir)) {
+        mkdir($dir, 0755, true);
+    }
 
     $name = bin2hex(random_bytes(12)) . '.' . $ext;
     if (!move_uploaded_file($file['tmp_name'], $dir . '/' . $name)) return null;

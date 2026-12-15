@@ -11,6 +11,7 @@ requireRole(ROLE_RESIDENT);
 $uid = currentUserId();
 $pdo = db();
 
+// Handle Mark Complete
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['op'] ?? '') === 'mark_complete') {
     verifyCsrf();
     $reqId = (int)($_POST['request_id'] ?? 0);
@@ -29,6 +30,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['op'] ?? '') === 'mark_comp
     redirect('/pages/resident/my-requests.php');
 }
 
+// Handle Edit Request
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['op'] ?? '') === 'edit_request') {
+    verifyCsrf();
+    $reqId = (int)($_POST['request_id'] ?? 0);
+    $desc = trim($_POST['description'] ?? '');
+    $street = trim($_POST['street'] ?? '');
+    $landmark = trim($_POST['landmark'] ?? '');
+    $mapLink = trim($_POST['map_link'] ?? '');
+    $qty = trim($_POST['quantity'] ?? '');
+
+    $check = $pdo->prepare('SELECT payment_status FROM collection_requests WHERE request_id = ? AND requester_id = ?');
+    $check->execute([$reqId, $uid]);
+    $target = $check->fetch();
+
+    if ($target && $target['payment_status'] !== 'paid') {
+        $pdo->prepare('UPDATE collection_requests SET description=?, street=?, landmark=?, map_link=?, quantity=? WHERE request_id=?')
+            ->execute([$desc, $street ?: null, $landmark ?: null, $mapLink ?: null, $qty ?: null, $reqId]);
+        flash('success', 'Request updated successfully.');
+    } else {
+        flash('error', 'Cannot edit this request. It may already be paid.');
+    }
+    redirect('/pages/resident/my-requests.php');
+}
+
+// Handle Delete Request
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['op'] ?? '') === 'delete_request') {
+    verifyCsrf();
+    $reqId = (int)($_POST['request_id'] ?? 0);
+
+    $check = $pdo->prepare('SELECT payment_status FROM collection_requests WHERE request_id = ? AND requester_id = ?');
+    $check->execute([$reqId, $uid]);
+    $target = $check->fetch();
+
+    if ($target && $target['payment_status'] !== 'paid') {
+        $pdo->prepare('DELETE FROM collection_requests WHERE request_id = ? AND requester_id = ?')->execute([$reqId, $uid]);
+        flash('success', 'Request deleted.');
+    } else {
+        flash('error', 'Cannot delete this request. It may already be paid.');
+    }
+    redirect('/pages/resident/my-requests.php');
+}
+
+// Filters
 $search = trim($_GET['search'] ?? '');
 $statusFilter = $_GET['status'] ?? '';
 $payFilter = $_GET['payment'] ?? '';
@@ -73,8 +117,6 @@ $extraCss = [asset('css/resident/my-requests.css')];
 $extraJs  = [asset('js/resident/my-requests.js')];
 include __DIR__ . '/../../includes/header.php';
 ?>
-
-<!-- Hidden CSRF Token for JS -->
 <input type="hidden" id="globalCsrfToken" value="<?= csrfToken() ?>">
 
 <div class="page-head">
@@ -190,6 +232,18 @@ include __DIR__ . '/../../includes/header.php';
                     </button>
                 <?php endif; ?>
 
+                <?php if ($rq['payment_status'] !== 'paid'): ?>
+                    <div class="edit-delete-row" style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+                        <button type="button" class="btn-outline btn-sm" style="flex:1" onclick='openEditRequestModal(<?= json_encode($rq) ?>)'>✏️ Edit</button>
+                        <form method="post" style="flex:1" onsubmit="return confirm('Delete this request?');">
+                            <?= csrfField() ?>
+                            <input type="hidden" name="op" value="delete_request">
+                            <input type="hidden" name="request_id" value="<?= (int)$rq['request_id'] ?>">
+                            <button type="submit" class="btn-outline btn-sm text-danger" style="width:100%">🗑️ Delete</button>
+                        </form>
+                    </div>
+                <?php endif; ?>
+
                 <?php if ($rq['status'] === 'ready_for_collection' && $rq['payment_status'] === 'paid'): ?>
                     <div class="waiting-box">
                         ⏳ <strong>Waiting for Staff Update</strong>
@@ -211,53 +265,38 @@ include __DIR__ . '/../../includes/header.php';
     <?php endif; ?>
 </div>
 
-<!-- Simplified GCash Modal -->
+<!-- GCash Modal -->
 <div id="gcashModal" class="modal-overlay" style="display:none;">
     <div class="gcash-modal">
         <div class="gcash-header">
             <div class="gcash-brand">
                 <span class="gcash-logo">G</span>
-                <div>
-                    <strong>GCash Checkout</strong>
-                    <small>Simulation Mode</small>
-                </div>
+                <div><strong>GCash Checkout</strong><small>Simulation Mode</small></div>
             </div>
             <button type="button" class="close-btn" onclick="closeGCashModal()">✕</button>
         </div>
 
         <div class="gcash-body" id="gcashStep1">
-            <div class="merchant-box">
-                <span>Merchant</span>
-                <strong>TrashWise Barangay Services</strong>
-            </div>
-            <div class="amount-box">
-                <span>Amount to Pay</span>
-                <h2 id="gcash_amount">₱0.00</h2>
-            </div>
+            <div class="merchant-box"><span>Merchant</span><strong>TrashWise Barangay Services</strong></div>
+            <div class="amount-box"><span>Amount to Pay</span><h2 id="gcash_amount">₱0.00</h2></div>
             <div class="details-list">
                 <div><span>Request Ref:</span><strong id="gcash_req_ref"></strong></div>
                 <div><span>Service:</span><strong id="gcash_service"></strong></div>
                 <div><span>Payment Method:</span><strong>GCash (Simulated)</strong></div>
             </div>
-
-            <div class="sim-notice">
-                🔒 <strong>Demonstration Mode:</strong> This is a simulated GCash payment. No real money will be deducted.
-            </div>
-
+            <div class="sim-notice">🔒 <strong>Demonstration Mode:</strong> No real money will be deducted.</div>
             <div class="gcash-actions">
                 <button type="button" class="btn-outline" onclick="closeGCashModal()">Cancel</button>
                 <button type="button" class="btn-gcash" id="confirmGcashBtn">Confirm Payment</button>
             </div>
         </div>
 
-        <!-- Instant Success State -->
         <div class="gcash-body" id="gcashStepSuccess" style="display:none; text-align:center;">
             <div class="success-icon">✓</div>
             <h2>Payment Successful!</h2>
             <p class="success-sub">Your simulated payment has been recorded.</p>
             <div class="receipt-amount" id="receipt_amount">₱0.00</div>
             <span class="badge badge-success" style="font-size:0.8rem; padding:0.4rem 1rem;">PAID</span>
-
             <div class="receipt-details">
                 <div><span>Payment Method</span><strong>GCash (Simulation)</strong></div>
                 <div><span>Request Reference</span><strong id="receipt_req_ref"></strong></div>
@@ -265,15 +304,45 @@ include __DIR__ . '/../../includes/header.php';
                 <div><span>Payment Date</span><strong id="receipt_date"></strong></div>
                 <div><span>Status</span><span class="badge badge-success">Paid</span></div>
             </div>
-
-            <p class="sim-disclaimer">Demonstration transaction only. No actual GCash payment was processed.</p>
-
+            <p class="sim-disclaimer">Demonstration transaction only.</p>
             <div class="waiting-staff">
                 <strong>⏳ Waiting for Staff Update</strong>
-                <small>Your payment has been successfully recorded. Please wait for the Staff to provide your collection schedule and further updates.</small>
+                <small>Your payment has been successfully recorded. Please wait for Staff to provide your collection schedule.</small>
             </div>
-
             <button type="button" class="btn-primary btn-block" onclick="location.reload()">Close & Return to My Requests</button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Request Modal -->
+<div id="editRequestModal" class="modal-overlay" style="display:none;">
+    <div class="modal-content" style="max-width:550px;">
+        <div class="modal-header">
+            <h2>Edit Collection Request</h2>
+            <button type="button" class="close-btn" onclick="document.getElementById('editRequestModal').style.display='none'">✕</button>
+        </div>
+        <div class="modal-body">
+            <form method="post">
+                <?= csrfField() ?>
+                <input type="hidden" name="op" value="edit_request">
+                <input type="hidden" name="request_id" id="edit_req_id">
+                <div class="form-group">
+                    <label>Description *</label>
+                    <textarea name="description" id="edit_description" rows="3" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Street</label><input type="text" name="street" id="edit_street"></div>
+                    <div class="form-group"><label>Landmark</label><input type="text" name="landmark" id="edit_landmark"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Quantity</label><input type="text" name="quantity" id="edit_quantity"></div>
+                    <div class="form-group"><label>Google Maps Link</label><input type="url" name="map_link" id="edit_map_link"></div>
+                </div>
+                <div class="modal-actions" style="text-align:right; margin-top:1rem;">
+                    <button type="button" class="btn-outline" onclick="document.getElementById('editRequestModal').style.display='none'">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
