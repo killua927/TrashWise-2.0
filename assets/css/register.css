@@ -255,3 +255,160 @@ input.is-invalid {
     from { opacity: 0; transform: translateY(-5px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+/* =========================================
+   SMS OTP Modal & Preview Styles
+   ========================================= */
+
+.otp-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 61, 23, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.otp-modal-content {
+    background: #fff;
+    padding: 2.5rem;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    animation: slideUp 0.3s ease;
+}
+
+.otp-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.otp-header h2 {
+    margin: 0 0 0.5rem;
+    color: var(--green-900);
+    font-size: 1.5rem;
+}
+.otp-header p {
+    margin: 0;
+    color: var(--gray-600);
+    font-size: 0.95rem;
+}
+
+/* Realistic SMS Preview */
+.sms-preview {
+    background: #f0f2f5;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--gray-200);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.03);
+}
+.sms-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    margin-bottom: 0.75rem;
+    padding: 0 0.5rem;
+}
+.sms-sender {
+    font-weight: 700;
+    color: var(--green-700);
+    text-transform: uppercase;
+}
+.sms-bubble {
+    background: #d9fdd3; /* WhatsApp/iMessage style green bubble */
+    padding: 1rem;
+    border-radius: 16px 16px 16px 4px;
+    max-width: 90%;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    color: #111b21;
+}
+.sms-bubble p {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+.sms-bubble strong {
+    font-size: 1.25rem;
+    letter-spacing: 0.1em;
+    color: #000;
+    background: rgba(255,255,255,0.5);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+}
+.sms-bubble small {
+    display: block;
+    font-size: 0.75rem;
+    color: #667781;
+    font-style: italic;
+}
+
+/* OTP Input Fields */
+.otp-input-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+.otp-digit {
+    width: 50px;
+    height: 60px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border: 2px solid var(--gray-300);
+    border-radius: 10px;
+    background: var(--gray-50);
+    color: var(--green-900);
+    transition: all 0.2s;
+}
+.otp-digit:focus {
+    outline: none;
+    border-color: var(--green-600);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(46,125,50,0.15);
+    transform: translateY(-2px);
+}
+
+/* OTP Messages */
+.otp-message {
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+    min-height: 1.5rem;
+    margin-bottom: 1rem;
+}
+.otp-message.error { color: var(--red-500); }
+.otp-message.success { color: var(--green-600); }
+
+/* OTP Actions */
+.otp-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+.btn-text {
+    background: none;
+    border: none;
+    color: var(--gray-500);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 0.5rem;
+    text-decoration: underline;
+}
+.btn-text:hover { color: var(--gray-800); }
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 500px) {
+    .otp-digit { width: 42px; height: 50px; font-size: 1.25rem; }
+    .otp-modal-content { padding: 1.5rem; }
+}
